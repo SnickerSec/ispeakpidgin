@@ -258,7 +258,13 @@ const EXPERIMENTS = [
     // 11-23), so no deploy-day impressions land in "before". If it merges later, move it to that day.
     { name: 'word hybrid snippet: garut', live: '2026-11-24', page: '/word/garut.html', queries: ['garut meaning', 'garut', 'what does garut mean', 'garot meaning'] },
     { name: 'word hybrid snippet: tantaran', live: '2026-11-24', page: '/word/tantaran.html', queries: ['tantaran', 'tantaran meaning', 'what does tantaran mean'] },
-    { name: 'word hybrid snippet: k den', live: '2026-11-24', page: '/word/k-den.html', queries: ['k den', 'k den meaning', 'kden'] }
+    { name: 'word hybrid snippet: k den', live: '2026-11-24', page: '/word/k-den.html', queries: ['k den', 'k den meaning', 'kden'] },
+    // kefe: the 11-12 "hybrid" title had no quoted answer. 28d to 11-27: 14,339 impr, 0.20% CTR;
+    // bare "kefe" pos 4.8, 3,696 impr, 0.11%. Retitled "Kefe Meaning: "Jerk" or Worse?" with an
+    // answer-first meta and a Hear / Translator / Wordle strip under the Quick Answer. `live`
+    // is 2026-12-01, the first full day after the PR can merge; move it if the merge is later.
+    // Its "before" window overlaps the 11-12 kefe title change, so read this against that experiment.
+    { name: 'kefe quoted-answer title + funnel strip', live: '2026-12-01', page: '/what-does-kefe-mean.html', queries: ['kefe', 'kefe meaning', 'what does kefe mean', 'kefe samoan'] }
 ];
 
 const isoDay = d => d.toISOString().slice(0, 10);
