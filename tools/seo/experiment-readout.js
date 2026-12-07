@@ -264,7 +264,14 @@ const EXPERIMENTS = [
     // answer-first meta and a Hear / Translator / Wordle strip under the Quick Answer. `live`
     // is 2026-12-01, the first full day after the PR can merge; move it if the merge is later.
     // Its "before" window overlaps the 11-12 kefe title change, so read this against that experiment.
-    { name: 'kefe quoted-answer title + funnel strip', live: '2026-12-01', page: '/what-does-kefe-mean.html', queries: ['kefe', 'kefe meaning', 'what does kefe mean', 'kefe samoan'] }
+    { name: 'kefe quoted-answer title + funnel strip', live: '2026-12-01', page: '/what-does-kefe-mean.html', queries: ['kefe', 'kefe meaning', 'what does kefe mean', 'kefe samoan'] },
+    // mahalo nui loa: the 11-04 hybrid title quoted the answer ("Thank You Very Much"), which the
+    // SERP already shows, so it stayed zero-click: 28d to 12-04 14,348 impr, 0.16% CTR; readout
+    // after 11-04: 494.8 impr/d, 0.16% @6.8, "mahalo nui loa" 130.7 impr/d 0.13% @5.3. Retitled to
+    // promise what the snippet can't give (audio + how to reply), meta ends on the reply, and a
+    // Hear / Translator (?q= prefill) / Wordle strip sits under the Quick Answer. `live` is the
+    // first full day after the PR can merge; move it if the merge is later.
+    { name: 'mahalo nui loa say-it/reply title + funnel strip', live: '2026-12-08', page: '/what-does-mahalo-nui-loa-mean.html', queries: ['mahalo nui loa', 'mahalo nui loa meaning', 'mahalo nui', 'what does mahalo nui loa mean'] }
 ];
 
 const isoDay = d => d.toISOString().slice(0, 10);
