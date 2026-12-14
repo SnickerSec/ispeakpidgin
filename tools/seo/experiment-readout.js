@@ -271,7 +271,15 @@ const EXPERIMENTS = [
     // promise what the snippet can't give (audio + how to reply), meta ends on the reply, and a
     // Hear / Translator (?q= prefill) / Wordle strip sits under the Quick Answer. `live` is the
     // first full day after the PR can merge; move it if the merge is later.
-    { name: 'mahalo nui loa say-it/reply title + funnel strip', live: '2026-12-08', page: '/what-does-mahalo-nui-loa-mean.html', queries: ['mahalo nui loa', 'mahalo nui loa meaning', 'mahalo nui', 'what does mahalo nui loa mean'] }
+    { name: 'mahalo nui loa say-it/reply title + funnel strip', live: '2026-12-08', page: '/what-does-mahalo-nui-loa-mean.html', queries: ['mahalo nui loa', 'mahalo nui loa meaning', 'mahalo nui', 'what does mahalo nui loa mean'] },
+    // pau hana: page-1 quick win that stayed near zero-click after the 10-31 hybrid title
+    // ("What Does Pau Hana Mean? "Done With Work" ..."). 28d to 12-11: page 4,100 impr, 0.68% CTR;
+    // "pau hana meaning" pos 2.9, 1,665 impr, 0.90%; "what is pau hana" pos 3.5, 54 impr, 7.41%.
+    // Retitled to promise what the snippet can't give (audio + how to answer "We go pau hana?"),
+    // meta leads with the answer and ends on the reply, and a Hear / Translator (?q= prefill) /
+    // Wordle strip sits under the Quick Answer. `live` is the first full day after the PR can
+    // merge; move it if the merge is later.
+    { name: 'pau hana hear-it/reply title + funnel strip', live: '2026-12-15', page: '/what-does-pau-hana-mean.html', queries: ['pau hana meaning', 'pau hana', 'what is pau hana', 'what does pau hana mean'] }
 ];
 
 const isoDay = d => d.toISOString().slice(0, 10);
