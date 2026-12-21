@@ -279,7 +279,17 @@ const EXPERIMENTS = [
     // meta leads with the answer and ends on the reply, and a Hear / Translator (?q= prefill) /
     // Wordle strip sits under the Quick Answer. `live` is the first full day after the PR can
     // merge; move it if the merge is later.
-    { name: 'pau hana hear-it/reply title + funnel strip', live: '2026-12-15', page: '/what-does-pau-hana-mean.html', queries: ['pau hana meaning', 'pau hana', 'what is pau hana', 'what does pau hana mean'] }
+    { name: 'pau hana hear-it/reply title + funnel strip', live: '2026-12-15', page: '/what-does-pau-hana-mean.html', queries: ['pau hana meaning', 'pau hana', 'what is pau hana', 'what does pau hana mean'] },
+    // mele kalikimaka: the site's largest low-CTR page. 28d readout 12-21: 18,990 impr, 0.13% CTR.
+    // Queries 11-20 → 12-18: "mele kalikimaka meaning" 2,558 impr 0.16% @10.3; "how to say merry
+    // christmas in hawaiian" 1,157 impr 0.17% @10.2; "merry christmas and happy new year in hawaiian"
+    // 749 impr 0.40% @9.2; "christmas in hawaiian" 439 impr 0.23% @8.0. The 11-14 title only asked
+    // "What Does ... Mean?"; most impressions are "how to say" queries. Retitled "How to Say Merry
+    // Christmas in Hawaiian: Mele Kalikimaka (Hear It)", meta adds the New Year line and "do locals
+    // really say it" (new FAQ), plus a Hear / Translator (?q= prefill) / Wordle strip. Seasonal:
+    // impressions collapse after Dec 25, so read CTR and position, not impr/d, and expect the
+    // 28-day "before" (pre-12-22) to be the ramp-up. Move `live` if the merge is later.
+    { name: 'mele kalikimaka how-to-say title + funnel strip', live: '2026-12-22', page: '/what-does-mele-kalikimaka-mean.html', queries: ['mele kalikimaka meaning', 'how to say merry christmas in hawaiian', 'merry christmas and happy new year in hawaiian', 'christmas in hawaiian', 'does mele kalikimaka actually mean merry christmas'] }
 ];
 
 const isoDay = d => d.toISOString().slice(0, 10);
