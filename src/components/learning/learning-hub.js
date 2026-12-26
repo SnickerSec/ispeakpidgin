@@ -777,7 +777,7 @@ class LearningHub {
 
         achievementStates.forEach(({ threshold, element }) => {
             if (threshold > 0 && completedCount >= threshold) {
-                achievements.children[element].classList.remove('opacity-50');
+                achievements.children[element].firstElementChild.classList.remove('opacity-50');
                 achievements.children[element].classList.add('achievement-badge', 'earned');
             }
         });

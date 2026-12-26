@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
         wordGrid.innerHTML = toShow.map(function(word) {
             return '<button class="word-card p-3 bg-slate-700/60 hover:bg-purple-900/40 rounded-lg text-left border-2 border-transparent hover:border-purple-400 transition" data-word="' + encodeURIComponent(JSON.stringify(word)) + '">' +
                 '<div class="font-bold text-purple-300">' + word.pidgin + '</div>' +
-                '<div class="text-xs text-slate-400 truncate">' + word.english + '</div>' +
+                '<div class="text-xs text-slate-300 truncate">' + word.english + '</div>' +
             '</button>';
         }).join('');
 

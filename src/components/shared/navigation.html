@@ -1,5 +1,6 @@
 <!-- Navigation -->
-<nav class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md transition-colors duration-200">
+<a href="#page-start" class="skip-link">Skip to main content</a>
+<nav aria-label="Main" class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md transition-colors duration-200">
     <div class="container mx-auto px-4">
         <div class="flex justify-between items-center h-16">
             <!-- Brand/Logo -->
@@ -268,47 +269,47 @@
                 <div class="auth-nav-container"></div>
 
                 <!-- Search Button (below lg the desktop menu is hidden, so search lives here) -->
-                <button class="nav-search-trigger lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-300 hover:bg-slate-800 hover:text-slate-100 transition-colors focus:outline-none" title="Quick Search" aria-label="Search">
+                <button type="button" class="nav-search-trigger lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-300 hover:bg-slate-800 hover:text-slate-100 transition-colors focus:outline-none" title="Quick Search" aria-label="Search">
                     <iconify-icon icon="lucide:search" class="text-lg block"></iconify-icon>
                 </button>
 
                 <!-- Mobile menu button -->
-                <button id="mobile-menu-btn" class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-300 hover:bg-slate-800 hover:text-slate-100 transition-colors focus:outline-none" aria-label="Open menu">
+                <button id="mobile-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-300 hover:bg-slate-800 hover:text-slate-100 transition-colors focus:outline-none" aria-label="Open menu">
                     <iconify-icon icon="lucide:menu" class="text-xl block"></iconify-icon>
                 </button>
             </div>
         </div>
     </div>
+</nav>
 
-    <!-- Quick Search Overlay (Hidden by default) -->
-    <div id="search-overlay" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex justify-center pt-20 px-4">
-        <div class="w-full max-w-2xl bg-slate-900 rounded-2xl shadow-2xl h-fit overflow-hidden border border-slate-800 text-slate-100">
-            <div class="p-4 border-b border-slate-800 flex items-center gap-3">
-                <iconify-icon icon="lucide:search" class="text-2xl text-slate-400"></iconify-icon>
-                <input type="text" id="nav-search-input" placeholder="Search dictionary, slang, or phrases..." 
-                    class="flex-grow text-lg focus:outline-none focus:ring-0 py-2 bg-transparent border-none text-slate-100 placeholder-slate-500" autocomplete="off">
-                <button id="close-search" class="p-2 text-slate-400 hover:text-rose-400 transition-colors rounded-lg hover:bg-slate-800" aria-label="Close search">
-                    <iconify-icon icon="lucide:x" class="text-2xl block"></iconify-icon>
-                </button>
-            </div>
-            <div id="search-results" class="max-h-[60vh] overflow-y-auto p-4 hidden">
-                <!-- Results populated by JS -->
-            </div>
-            <div id="search-placeholder" class="p-12 text-center text-slate-400">
-                <iconify-icon icon="lucide:keyboard" class="text-5xl mb-3 block opacity-30 mx-auto"></iconify-icon>
-                <p class="text-lg">Type for find da kine word or phrase...</p>
-                <div class="mt-4 flex flex-wrap justify-center gap-2">
-                    <span class="text-xs px-2.5 py-1 bg-slate-800 rounded-md text-slate-300 border border-slate-700/50">Howzit</span>
-                    <span class="text-xs px-2.5 py-1 bg-slate-800 rounded-md text-slate-300 border border-slate-700/50">Aloha</span>
-                    <span class="text-xs px-2.5 py-1 bg-slate-800 rounded-md text-slate-300 border border-slate-700/50">Pau Hana</span>
-                </div>
+<!-- Quick Search Overlay (Hidden by default) -->
+<div id="search-overlay" role="dialog" aria-modal="true" aria-label="Search the dictionary" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex justify-center pt-20 px-4">
+    <div class="w-full max-w-2xl bg-slate-900 rounded-2xl shadow-2xl h-fit overflow-hidden border border-slate-800 text-slate-100">
+        <div class="p-4 border-b border-slate-800 flex items-center gap-3">
+            <iconify-icon icon="lucide:search" class="text-2xl text-slate-400"></iconify-icon>
+            <input type="text" id="nav-search-input" aria-label="Search the dictionary" placeholder="Search Pidgin or English..."
+                class="flex-grow min-w-0 text-lg focus:outline-none focus:ring-0 py-2 bg-transparent border-none text-slate-100 placeholder-slate-500" autocomplete="off">
+            <button id="close-search" class="shrink-0 p-2 text-slate-400 hover:text-rose-400 transition-colors rounded-lg hover:bg-slate-800" aria-label="Close search">
+                <iconify-icon icon="lucide:x" class="text-2xl block"></iconify-icon>
+            </button>
+        </div>
+        <div id="search-results" aria-live="polite" class="max-h-[60vh] overflow-y-auto p-4 hidden">
+            <!-- Results populated by JS -->
+        </div>
+        <div id="search-placeholder" class="p-12 text-center text-slate-400">
+                        <p class="text-lg">Type for find da kine word, or try one of these:</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-2">
+                <button type="button" class="nav-search-suggestion text-sm px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-100 transition-colors">Howzit</button>
+                <button type="button" class="nav-search-suggestion text-sm px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-100 transition-colors">Aloha</button>
+                <button type="button" class="nav-search-suggestion text-sm px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-100 transition-colors">Pau Hana</button>
             </div>
         </div>
     </div>
-</nav>
+</div>
+
 
 <!-- Mobile Navigation Drawer -->
-<div id="mobile-menu" class="hidden lg:hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-lg pt-16 overflow-y-auto">
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" class="hidden lg:hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-lg pt-3 overflow-y-auto">
     <div class="px-6 pb-12 space-y-6">
         <div class="flex items-center justify-between border-b border-slate-800 pb-4">
             <a href="/" class="flex items-center gap-2.5 group" aria-label="ChokePidgin Home">
@@ -324,7 +325,7 @@
         
         <!-- Mobile Tools -->
         <div class="space-y-2.5">
-            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tools</div>
+            <div class="text-sm font-semibold text-slate-400">Tools</div>
             <div class="grid grid-cols-1 gap-2">
                 <a href="/talk-story.html" class="flex items-center gap-3 p-3.5 bg-gradient-to-r from-blue-950/60 to-purple-950/60 border border-blue-800/40 rounded-xl text-slate-100">
                     <iconify-icon icon="lucide:bot" class="text-2xl text-blue-400"></iconify-icon>
@@ -352,7 +353,7 @@
 
         <!-- Mobile Learn -->
         <div class="space-y-2.5">
-            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Learning</div>
+            <div class="text-sm font-semibold text-slate-400">Learning</div>
             <div class="grid grid-cols-2 gap-2">
                 <a href="/dictionary.html" class="flex flex-col items-center gap-1.5 p-3.5 border border-slate-800 bg-slate-900/80 rounded-xl text-xs font-bold text-slate-200 text-center hover:border-amber-500/40">
                     <iconify-icon icon="lucide:book-open" class="text-2xl text-amber-400"></iconify-icon> Dictionary
@@ -383,6 +384,10 @@
                 <span class="flex items-center gap-2.5"><iconify-icon icon="lucide:scroll" class="text-lg text-amber-400"></iconify-icon> Stories</span>
                 <iconify-icon icon="lucide:chevron-right" class="text-slate-500"></iconify-icon>
             </a>
+            <a href="/ask-local.html" class="flex items-center justify-between text-base font-semibold text-slate-200 hover:text-sky-400 py-2.5 transition-colors">
+                <span class="flex items-center gap-2.5"><iconify-icon icon="lucide:help-circle" class="text-lg text-sky-400"></iconify-icon> Ask a Local</span>
+                <iconify-icon icon="lucide:chevron-right" class="text-slate-500"></iconify-icon>
+            </a>
             <a href="/pickup-lines.html" class="flex items-center justify-between text-base font-semibold text-slate-200 hover:text-pink-400 py-2.5 transition-colors">
                 <span class="flex items-center gap-2.5"><iconify-icon icon="lucide:heart" class="text-lg text-pink-400"></iconify-icon> Pickup Lines</span>
                 <iconify-icon icon="lucide:chevron-right" class="text-slate-500"></iconify-icon>
@@ -391,9 +396,16 @@
                 <span class="flex items-center gap-2.5"><iconify-icon icon="lucide:book" class="text-lg text-blue-400"></iconify-icon> Pidgin Bible</span>
                 <iconify-icon icon="lucide:chevron-right" class="text-slate-500"></iconify-icon>
             </a>
+            <a href="/my-collection.html" class="flex items-center justify-between text-base font-semibold text-slate-200 hover:text-amber-400 py-2.5 transition-colors">
+                <span class="flex items-center gap-2.5"><iconify-icon icon="lucide:bookmark" class="text-lg text-amber-400"></iconify-icon> My Collection</span>
+                <iconify-icon icon="lucide:chevron-right" class="text-slate-500"></iconify-icon>
+            </a>
         </div>
     </div>
 </div>
+
+<!-- Skip link target: sits after the header so it works on every page -->
+<div id="page-start" tabindex="-1"></div>
 
 <!-- Navigation Scripts (iconify-icon.min.js is loaded with defer in <head>) -->
 <script defer src="/js/components/user-auth.js"></script>
@@ -403,8 +415,11 @@
 <script>
     if ('serviceWorker' in navigator) {
         let refreshing = false;
+        // No controller yet means a first visit: the worker claiming the page is not an
+        // update, and reloading then would throw away whatever the visitor just typed.
+        const hadController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (!refreshing) {
+            if (hadController && !refreshing) {
                 refreshing = true;
                 window.location.reload();
             }

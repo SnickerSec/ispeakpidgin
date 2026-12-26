@@ -241,17 +241,22 @@
 
         .close-modal {
             position: absolute;
-            top: 1rem;
-            right: 1rem;
-            font-size: 1.5rem;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 44px;
+            height: 44px;
+            font-size: 1.75rem;
+            line-height: 1;
             cursor: pointer;
             background: none;
             border: none;
-            color: #787c7e;
+            border-radius: 0.5rem;
+            color: #b9c9c4;
         }
 
         .close-modal:hover {
-            color: #000;
+            color: #fff;
+            background: #1f4a4d;
         }
 
         /* Stats */
@@ -438,7 +443,7 @@
     <!-- Help Modal -->
     <div id="help-modal" class="modal">
         <div class="modal-content">
-            <button class="close-modal" data-modal="help-modal">&times;</button>
+            <button type="button" aria-label="Close" class="close-modal" data-modal="help-modal">&times;</button>
             <h2 class="text-2xl font-bold mb-4"><iconify-icon icon="lucide:target"></iconify-icon> How fo' Play</h2>
 
             <p class="mb-4 text-gray-700">
@@ -505,7 +510,7 @@
     <!-- Stats Modal -->
     <div id="stats-modal" class="modal">
         <div class="modal-content">
-            <button class="close-modal" data-modal="stats-modal">&times;</button>
+            <button type="button" aria-label="Close" class="close-modal" data-modal="stats-modal">&times;</button>
             <h2 class="text-2xl font-bold mb-6 text-center"><iconify-icon icon="lucide:bar-chart-2"></iconify-icon> Your Stats</h2>
 
             <div class="grid grid-cols-4 gap-4 mb-6">

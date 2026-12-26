@@ -281,7 +281,7 @@ function generateEntryPage(entry, relatedTerms, navigation, footer) {
                     <a href="${href}"
                        class="group bg-gradient-to-br from-gray-50 to-blue-50 dark:from-slate-700 dark:to-slate-800 rounded-xl p-5 hover:from-purple-50 hover:to-blue-100 dark:hover:from-slate-600 dark:hover:to-slate-700 transition-all duration-300 border border-gray-100 dark:border-slate-600 shadow-sm hover:shadow-md">
                         <h3 class="font-bold text-lg text-purple-700 dark:text-purple-300 group-hover:text-purple-900 dark:group-hover:text-purple-100 mb-1 transition-colors">${escapeHtml(related.pidgin)}</h3>
-                        <p class="text-xs text-gray-600 dark:text-slate-400 line-clamp-2">${escapeHtml(relatedEnglish.join(', '))}</p>
+                        <p class="text-xs text-gray-600 dark:text-slate-300 line-clamp-2">${escapeHtml(relatedEnglish.join(', '))}</p>
                         <div class="mt-2 text-[10px] font-bold text-blue-500 dark:text-blue-400 uppercase tracking-wider flex items-center gap-1">
                             Learn More <iconify-icon icon="lucide:arrow-right" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
                         </div>
@@ -366,17 +366,17 @@ function generateEntryPage(entry, relatedTerms, navigation, footer) {
             </div>
             ` : ''}
 
-            <div class="mb-4">
-                <span class="inline-block bg-gradient-to-r from-green-500 to-teal-500 text-white rounded-full px-6 py-2 text-lg font-semibold">
+            <div class="mb-4 flex flex-wrap items-center gap-2">
+                <span class="bg-white/80 dark:bg-white/10 text-gray-800 dark:text-slate-100 rounded-full px-4 py-1 text-base font-semibold">
                     ${escapeHtml(entry.category || 'general')}
                 </span>
                 ${entry.difficulty ? `
-                <span class="inline-block bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-full px-6 py-2 text-lg font-semibold ml-2">
+                <span class="bg-white/80 dark:bg-white/10 text-gray-800 dark:text-slate-100 rounded-full px-4 py-1 text-base font-semibold">
                     ${escapeHtml(entry.difficulty)}
                 </span>
                 ` : ''}
                 ${entry.source_language === 'hawaiian' ? `
-                <a href="/pidgin-vs-hawaiian.html" class="olelo-badge ml-2 align-middle" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi &middot; Pidgin vs. Hawaiian &rarr;</a>
+                <a href="/pidgin-vs-hawaiian.html" class="olelo-badge" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi &middot; Pidgin vs. Hawaiian &rarr;</a>
                 ` : ''}
             </div>
 

@@ -615,9 +615,12 @@ nav {
 
 /* Hawaiian styled buttons - exclude nav buttons */
 button:not(.nav-link):not(.mobile-dropdown-btn):not(.nav-menu-trigger):not(.nav-search-trigger):not(#mobile-menu-btn):not(#close-mobile-menu):not(#close-search):not(.account-menu-trigger):not(.account-logout) {
-    position: relative;
-    overflow: hidden;
     font-weight: 600;
+}
+/* Layered so the .absolute / .fixed utilities still win. Unlayered, this pulled every
+   absolutely placed button (modal close, in-field icons) back into the text flow. */
+@layer base {
+    button { position: relative; overflow: hidden; }
 }
 
 
@@ -775,7 +778,7 @@ footer nav a {
 }
 
 /* Accessibility improvements with Hawaiian colors */
-button:focus, a:focus, input:focus, textarea:focus {
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
     outline: 3px solid #ffc53d;
     outline-offset: 2px;
     box-shadow: 0 0 0 6px rgba(255, 197, 61, 0.1);
@@ -1433,3 +1436,35 @@ h1, h2, .font-display {
 
 /* Tailwind v4 dropped bg-opacity-*, which left JS-built modals on solid black */
 .bg-black.bg-opacity-50 { background-color: rgb(6 30 35 / 0.75); }
+
+/* ======================================================== */
+/* Shared UX pieces                                          */
+/* ======================================================== */
+.skip-link { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 200; padding: 0.75rem 1.25rem; border-radius: 0.5rem; background: #ffc53d; color: #08262b; font-weight: 700; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+#page-start { outline: none; scroll-margin-top: 4rem; }
+
+.site-footer-grid { display: grid; gap: 2.5rem 4rem; }
+@media (min-width: 1024px) { .site-footer-grid { grid-template-columns: 1fr 2fr; } }
+.site-footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 2rem; }
+.site-footer-links ul { margin-top: 0.5rem; }
+.site-footer-links a { display: inline-block; padding: 0.375rem 0; color: #b9c9c4; font-size: 0.9375rem; }
+@media (max-width: 768px) { .site-footer-links a { padding: 0.625rem 0; min-height: 44px; } }
+.site-footer-links a:hover { color: #ffc53d; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Google draws its own pill; the 44px mobile minimum stretched it into a dark block */
+@media (max-width: 768px) { :is(.auth-nav-container, #google-signin) [role="button"] { min-height: 0; min-width: 0; } }
+
+/* Faded white on a saturated fill drops under 4.5:1; size carries the hierarchy instead */
+.text-white:is([class*="bg-gradient-to-"], [class*="bg-green-"], [class*="bg-red-"], [class*="bg-blue-"], [class*="bg-purple-"], [class*="bg-pink-"]):not(body, .min-h-screen) :is(.opacity-80, .opacity-90) { opacity: 1; }
+.text-white:is([class*="from-green-"], [class*="from-purple-"], [class*="from-pink-"], [class*="from-blue-"], [class*="from-orange-"]):not(body, .min-h-screen, [class*="from-yellow-4"], [class*="from-orange-4"], [class*="from-orange-5"]) [class*="text-white/"] { color: #fff; }
+.text-white[class*="dark:from-orange"] [class*="text-white/"] { color: #fff; }
+
+/* Links inside running text need more than colour to stand out */
+p a[class*="hover:underline"] { text-decoration-line: underline; text-underline-offset: 3px; }
+
+/* The dialog itself shows where you are; a second ring inside it is noise */
+#nav-search-input:focus-visible { outline: none; }
+
+/* White text on a white tint over a saturated fill loses contrast; tint darker instead */
+.text-white:is([class*="from-green-"], [class*="from-blue-"], [class*="from-purple-"], [class*="from-pink-"], [class*="from-orange-"]):not(body, .min-h-screen) div:is(.bg-white\/10, .bg-white\/20) { background-color: rgb(6 30 35 / 0.25); }

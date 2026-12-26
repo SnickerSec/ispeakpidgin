@@ -13,12 +13,40 @@ async function initDictionaryPage() {
     // Wait for dictionary data to be fully loaded
     await waitForDictionaryLoad();
 
+    // Read before loadInitialEntries(), which resets the address bar to "no search"
+    const params = new URLSearchParams(window.location.search);
+
     // Now set up alphabet browser with loaded data
     setupAlphabetBrowser();
     loadInitialEntries();
+    applyLinkedSearch(params);
 
     // Text update removed per user request
 }
+
+// Links into the dictionary: ?q= (site search), ?search= (Google's SearchAction), ?category=
+function applyLinkedSearch(params) {
+    const term = (params.get('q') || params.get('search') || '').trim();
+    const category = params.get('category');
+    if (term) {
+        document.getElementById('dictionary-search').value = term;
+        document.getElementById('dictionary-search-btn').click();
+    } else if (category) {
+        const btn = [...document.querySelectorAll('.dict-category')].find(b => b.dataset.category === category);
+        if (btn) btn.click();
+    }
+}
+
+window.addEventListener('pidginDataError', () => {
+    const loading = document.getElementById('loading-state');
+    const count = document.getElementById('search-results-count');
+    if (count) count.textContent = '';
+    if (loading) {
+        loading.innerHTML = `
+            <p class="text-lg mb-6">The dictionary could not load. Check your connection and try again.</p>
+            <button type="button" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition" onclick="location.reload()">Try again</button>`;
+    }
+});
 
 // Helper function to wait for dictionary to load
 async function waitForDictionaryLoad() {
@@ -232,7 +260,7 @@ function setupAlphabetBrowser() {
             return `<button class="alphabet-btn px-3 py-2 bg-gray-100 dark:bg-slate-800 hover:bg-yellow-200 dark:hover:bg-yellow-500 rounded-lg transition font-bold text-sm border-2 border-transparent dark:border-slate-700/50 ${count === 0 ? 'opacity-30 cursor-not-allowed' : 'shadow-sm text-gray-800 dark:text-slate-200'}"
                      data-letter="${escapedLetter}"
                      ${count === 0 ? 'disabled' : ''}>
-                     ${escapedLetter}<span class="text-xs block opacity-70">${escapedCount}</span>
+                     ${escapedLetter}<span class="text-xs block opacity-90">${escapedCount}</span>
                    </button>`;
         }).join('');
 
@@ -840,6 +868,12 @@ Practice speaking it out loud and use it in conversation today! 🌺`);
 
 // Update search statistics
 function updateSearchStats(count, searchTerm = '', category = '') {
+    // Keep the search in the address bar, so Back from a word page returns to the results
+    const url = new URL(window.location.href);
+    ['q', 'search', 'category'].forEach(key => url.searchParams.delete(key));
+    if (searchTerm) url.searchParams.set('q', searchTerm);
+    if (url.href !== window.location.href) history.replaceState(history.state, '', url);
+
     const statsEl = document.getElementById('search-results-count');
     if (!statsEl) return;
 

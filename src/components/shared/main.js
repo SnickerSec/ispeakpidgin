@@ -1360,7 +1360,7 @@ async function initStoryCorner() {
         const preview = story.pidginText ? story.pidginText.substring(0, 100) + '...' : 'Click to read this Hawaiian Pidgin story...';
 
         storyCard.innerHTML = `
-            <h4 class="text-xl font-bold text-gray-800 dark:text-white mb-2">${escapeHtml(story.title)}</h4>
+            <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">${escapeHtml(story.title)}</h3>
             <p class="text-gray-600 dark:text-slate-400 italic line-clamp-3">${escapeHtml(preview)}</p>
             <button class="mt-4 text-blue-300 font-semibold">
                 Read Story →

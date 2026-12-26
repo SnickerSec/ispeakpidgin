@@ -133,21 +133,8 @@
         .collapsed {
             max-height: 200px;
             overflow: hidden;
-            position: relative;
-        }
-
-        .collapsed::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 100px;
-            background: linear-gradient(to bottom, transparent, white);
-        }
-
-        .dark .collapsed::after {
-            background: linear-gradient(to bottom, transparent, #0f3338);
+            /* Fades the text itself, so it works on light and dark panels alike */
+            mask-image: linear-gradient(to bottom, #000 70%, transparent);
         }
 
         .filter-btn {

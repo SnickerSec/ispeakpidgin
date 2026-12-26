@@ -380,12 +380,12 @@ ${headContent}
             </div>
             ` : ''}
 
-            <div class="mb-4">
-                <span class="inline-block bg-gradient-to-r from-green-500 to-teal-500 text-white rounded-full px-6 py-2 text-lg font-semibold">
+            <div class="mb-4 flex flex-wrap items-center gap-2">
+                <span class="bg-white/80 dark:bg-white/10 text-gray-800 dark:text-slate-100 rounded-full px-4 py-1 text-base font-semibold">
                     ${escapedCategory}
                 </span>
                 ${phrase.difficulty ? `
-                <span class="inline-block bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-full px-6 py-2 text-lg font-semibold ml-2">
+                <span class="bg-white/80 dark:bg-white/10 text-gray-800 dark:text-slate-100 rounded-full px-4 py-1 text-base font-semibold">
                     ${escapedDifficulty}
                 </span>
                 ` : ''}

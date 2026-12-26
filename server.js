@@ -62,6 +62,24 @@ const PORT = process.env.PORT || 3000;
 // Two hops in front of the app: Cloudflare edge -> Railway edge
 app.set('trust proxy', 2);
 
+const PUBLIC_DIR = path.join(__dirname, 'public');
+
+// `root` keeps send's dotfile check on the part after public/; with a joined absolute path
+// a checkout under a dot-directory (~/.paseo/worktrees/...) answers 404 for every page.
+function sendPublic(res, ...segments) {
+    return res.sendFile(path.join(...segments), { root: PUBLIC_DIR });
+}
+
+function sendNotFound(req, res) {
+    res.status(404);
+    const extension = path.extname(req.path);
+    if (req.accepts('html') && (!extension || extension === '.html')) {
+        res.set('Cache-Control', 'no-cache');
+        return sendPublic(res, '404.html');
+    }
+    res.type('text').send('File not found');
+}
+
 // Rate limiting configuration
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -359,7 +377,7 @@ app.use('/word/:slug', pageLimiter, (req, res, next) => {
     const baseName = safeSlug.endsWith('.html') ? safeSlug : `${safeSlug}.html`;
     const filePath = path.join(__dirname, 'public', 'word', baseName);
     if (fs.existsSync(filePath)) {
-        return res.sendFile(filePath);
+        return sendPublic(res, 'word', baseName);
     }
 
     // Fallback: check if it exists as a phrase page and redirect
@@ -401,7 +419,7 @@ app.use('/phrase/:slug', pageLimiter, (req, res, next) => {
     const baseName = safeSlug.endsWith('.html') ? safeSlug : `${safeSlug}.html`;
     const filePath = path.join(__dirname, 'public', 'phrase', baseName);
     if (fs.existsSync(filePath)) {
-        return res.sendFile(filePath);
+        return sendPublic(res, 'phrase', baseName);
     }
 
     // Fallback: check if it exists as a word page and redirect
@@ -429,7 +447,7 @@ app.use('/pickup/:slug', pageLimiter, (req, res, next) => {
     const filePath = path.join(__dirname, 'public', 'pickup', baseName);
 
     if (fs.existsSync(filePath)) {
-        return res.sendFile(filePath);
+        return sendPublic(res, 'pickup', baseName);
     }
 
     const suffixed = slugKey.match(/^([a-z0-9-]+?)-\d+$/);
@@ -489,7 +507,7 @@ app.get(['/what-does-:word-mean.html', '/what-is-:word-mean.html', '/what-does-:
 
     // Ensure resolved path stays within publicDir
     if (legacyFilePath.startsWith(publicDir + path.sep) && fs.existsSync(legacyFilePath)) {
-        return res.sendFile(legacyFilePath);
+        return sendPublic(res, legacyFile);
     }
 
     console.log(`SEO: Redirecting legacy URL ${req.path} to /word/${word}.html`);
@@ -524,19 +542,27 @@ app.use(express.static(path.join(__dirname, 'public'), {
     }
 }));
 
-// Handle SPA routing - serve index.html for any non-file requests
+// Everything unmatched: tidy up clean URLs, then a real 404
 // Use app.use() without a path to avoid path-to-regexp issues in Express 5
 app.use(pageLimiter, (req, res, next) => {
-    // Only handle GET requests for SPA routing that haven't been handled by static/api
+    // Only handle GET requests that haven't been handled by static/api
     if (req.method !== 'GET') return next();
     
     // If it looks like a file (has an extension), it's a 404
     if (path.extname(req.path)) {
-        return res.status(404).send('File not found');
+        return sendNotFound(req, res);
     }
-    
-    // Serve index.html for all other clean URLs
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+
+    // Clean URL for a page that exists (/dictionary, /word/pau): send it to the real one
+    const cleanPath = req.path.replace(/\/+$/, '');
+    const cleanFile = path.resolve(PUBLIC_DIR, `.${cleanPath}.html`);
+    if (/^(\/[a-z0-9-]+)+$/i.test(cleanPath) && cleanFile.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(cleanFile)) {
+        return res.redirect(301, `${cleanPath}.html`);
+    }
+
+    // Anything else used to get the homepage with a 200, which hid broken links from
+    // visitors and looked like duplicate homepages to search engines
+    sendNotFound(req, res);
 });
 
 // Start server
