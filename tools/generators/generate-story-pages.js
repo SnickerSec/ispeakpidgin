@@ -39,6 +39,8 @@ function findRelatedStories(story, allStories, limit = 4) {
         .map(r => r.story);
 }
 
+const STORY_AUDIO_BASE = 'https://jfzgzjgdptowfbtljvyp.supabase.co/storage/v1/object/public/audio-assets/';
+
 /**
  * Get difficulty badge color classes
  */
@@ -183,7 +185,7 @@ function generateStoryPage(story, allStories, navigation, footer) {
                         <h3 class="font-bold text-lg text-purple-600 dark:text-purple-300 mb-2 transition-colors">${escapeHtml(rs.title)}</h3>
                         <div class="flex flex-wrap gap-2">
                             ${rs.difficulty ? `<span class="text-xs bg-gradient-to-r ${getDifficultyColor(rs.difficulty)} text-white rounded-full px-3 py-1 font-semibold">${escapeHtml(rs.difficulty)}</span>` : ''}
-                            ${rsTags.slice(0, 3).map(t => `<span class="text-xs bg-gray-200 dark:bg-slate-900 text-gray-700 dark:text-slate-400 rounded-full px-3 py-1 border dark:border-slate-700">${escapeHtml(t)}</span>`).join('')}
+                            ${rsTags.slice(0, 3).map(t => `<span class="text-xs bg-gray-200 dark:bg-slate-900 text-gray-700 dark:text-slate-400 rounded-full px-3 py-1 border dark:border-slate-700">${escapeHtml(String(t).replace(/_/g, ' '))}</span>`).join('')}
                         </div>
                     </a>`;
                 }).join('')}
@@ -194,12 +196,12 @@ function generateStoryPage(story, allStories, navigation, footer) {
     const vocabularyHtml = vocabulary.length > 0 ? `
         <section class="mt-12 bg-white dark:bg-slate-800 rounded-2xl p-8 mb-8 shadow-xl border dark:border-slate-700">
             <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6"><iconify-icon icon="lucide:book-a"></iconify-icon> Vocabulary</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 ${vocabulary.map(v => `
                     <div class="bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-900/30 dark:to-teal-900/30 rounded-xl p-4 border-2 border-green-200 dark:border-green-800/50">
                         <h3 class="font-bold text-lg text-green-700 dark:text-green-400 mb-1">${escapeHtml(v.pidgin || '')}</h3>
                         <p class="text-gray-700 dark:text-slate-300 mb-1">${escapeHtml(v.english || '')}</p>
-                        ${v.pronunciation ? `<p class="text-sm text-gray-500 dark:text-slate-500 italic"><iconify-icon icon="lucide:megaphone"></iconify-icon> ${escapeHtml(v.pronunciation)}</p>` : ''}
+                        ${v.pronunciation && v.pronunciation.toLowerCase() !== (v.pidgin || '').toLowerCase() ? `<p class="text-sm text-gray-500 dark:text-slate-500 italic"><iconify-icon icon="lucide:megaphone"></iconify-icon> ${escapeHtml(v.pronunciation)}</p>` : ''}
                     </div>
                 `).join('')}
             </div>
@@ -207,18 +209,27 @@ function generateStoryPage(story, allStories, navigation, footer) {
 
     // Cultural notes HTML
     const culturalNotesHtml = story.cultural_notes ? `
-        <section class="mt-12 bg-white rounded-2xl p-8 mb-8 shadow-xl">
-            <h2 class="text-2xl font-bold text-gray-800 mb-4"><iconify-icon icon="lucide:flower-2"></iconify-icon> Cultural Notes</h2>
-            <div class="bg-gradient-to-r from-orange-50 to-pink-50 rounded-xl p-6 border-l-4 border-orange-500">
-                <p class="text-lg text-gray-700">${escapeHtml(story.cultural_notes)}</p>
+        <section class="mt-12 bg-white dark:bg-slate-800 rounded-2xl p-8 mb-8 shadow-xl border dark:border-slate-700">
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4"><iconify-icon icon="lucide:flower-2"></iconify-icon> Cultural Notes</h2>
+            <div class="bg-gradient-to-r from-orange-50 to-pink-50 dark:from-slate-700 dark:to-slate-800 rounded-xl p-6 border-l-4 border-orange-500">
+                <p class="text-lg text-gray-700 dark:text-slate-200">${escapeHtml(story.cultural_notes)}</p>
             </div>
         </section>` : '';
 
     // Tags badges HTML
     const tagsBadgesHtml = tags.length > 0 ? `
             <div class="flex flex-wrap gap-2 mb-4">
-                ${tags.map(t => `<span class="inline-block bg-white/80 text-gray-700 rounded-full px-4 py-1 text-sm font-medium">${escapeHtml(t)}</span>`).join('')}
+                ${tags.map(t => `<span class="bg-white/80 dark:bg-white/10 text-gray-800 dark:text-slate-100 rounded-full px-4 py-1 text-sm font-medium">${escapeHtml(String(t).replace(/_/g, ' '))}</span>`).join('')}
             </div>` : '';
+
+    // The full recording when there is one; otherwise just the spoken title
+    const hasRecording = /^[\w-]+\.mp3$/.test(story.audio_example || '');
+    const audioHtml = hasRecording ? `
+            <p id="story-audio-label" class="font-semibold text-gray-800 dark:text-slate-100 mb-2"><iconify-icon icon="lucide:headphones"></iconify-icon> Listen to da whole story</p>
+            <audio controls preload="none" aria-labelledby="story-audio-label" class="w-full max-w-md" style="color-scheme: dark" src="${STORY_AUDIO_BASE}${story.audio_example}"></audio>` : `
+            <button id="speak-title" class="bg-gradient-to-r from-blue-500 to-teal-500 text-white px-8 py-3 rounded-full hover:scale-105 transition-transform font-bold shadow-lg">
+                <iconify-icon icon="lucide:volume-2"></iconify-icon> Listen to Story Title
+            </button>`;
 
     // Escaped title for JS
     const jsSafeTitle = story.title.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -248,7 +259,7 @@ ${headContent}
     ${navigation}
 
     <!-- Back to Stories -->
-    <div class="bg-white dark:bg-slate-800 border-b dark:border-slate-700 transition-colors">
+    <div role="navigation" aria-label="Breadcrumb" class="bg-white dark:bg-slate-800 border-b dark:border-slate-700 transition-colors">
         <div class="container mx-auto px-4 py-4">
             <a href="/stories.html" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full hover:from-purple-700 hover:to-blue-700 transition-all shadow-lg hover:shadow-xl font-semibold">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -270,16 +281,14 @@ ${headContent}
 
 ${tagsBadgesHtml}
 
-            <button id="speak-title" class="bg-gradient-to-r from-blue-500 to-teal-500 text-white px-8 py-3 rounded-full hover:scale-105 transition-transform font-bold shadow-lg">
-                <iconify-icon icon="lucide:volume-2"></iconify-icon> Listen to Story Title
-            </button>
+${audioHtml}
         </div>
 
         <!-- Pidgin Story Text -->
         <section class="bg-white dark:bg-slate-800 rounded-2xl p-8 mb-8 shadow-xl border dark:border-slate-700">
             <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4"><iconify-icon icon="lucide:book-open"></iconify-icon> Story in Pidgin</h2>
             <blockquote class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-slate-700 dark:to-slate-800 rounded-xl p-6 border-l-4 border-blue-500">
-                <p class="text-lg text-gray-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(story.content_pidgin || '')}</p>
+                <p class="text-lg text-gray-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(story.pidgin_text || '')}</p>
             </blockquote>
         </section>
 
@@ -291,7 +300,7 @@ ${tagsBadgesHtml}
             </button>
             <div id="translation-content" class="hidden">
                 <div class="bg-gradient-to-r from-green-50 to-teal-50 dark:from-slate-700 dark:to-slate-800 rounded-xl p-6 border-l-4 border-green-500">
-                    <p class="text-lg text-gray-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(story.content_english || '')}</p>
+                    <p class="text-lg text-gray-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(story.english_translation || '')}</p>
                 </div>
             </div>
         </section>

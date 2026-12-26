@@ -317,7 +317,7 @@ function getCommonHead({ title, metaDescription, keywords, canonicalUrl, ogType 
  */
 function getGameLinksHtml(pidginWord = null) {
     const wordDisplay = pidginWord ? `"${pidginWord}"` : 'your Pidgin';
-    const subTitle = pidginWord ? `Think you know how for use ${wordDisplay}?` : 'Test your Pidgin skills with our viral island culture quiz!';
+    const subTitle = pidginWord ? `Think you know how for use ${wordDisplay}?` : 'Test your Pidgin skills with our island culture quiz!';
     
     return `
         <section class="mt-12 bg-gradient-to-r from-yellow-100 to-orange-100 dark:from-slate-800 dark:to-slate-900 rounded-3xl p-8 mb-8 shadow-xl border-2 border-yellow-200 dark:border-slate-700 overflow-hidden relative group">

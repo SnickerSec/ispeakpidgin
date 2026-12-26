@@ -104,6 +104,12 @@ function auditHTMLFile(filePath) {
         }
     }
 
+    // Story pages once shipped with empty story and translation boxes: the generator read
+    // columns that do not exist, and nothing failed
+    if (/^\/story\//.test(relativePath) && /<p class="[^"]*whitespace-pre-line[^"]*">\s*<\/p>/.test(content)) {
+        errors.push('Story page has no story text or translation');
+    }
+
     // 3b. Validate JSON-LD structured data blocks
     let hasFaqSchema = false;
     for (const match of content.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {

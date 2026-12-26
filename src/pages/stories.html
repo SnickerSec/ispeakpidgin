@@ -61,51 +61,28 @@
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }
 
-        .story-card {
-            transition: all 0.3s ease;
-        }
-
-        .story-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .difficulty-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .difficulty-beginner {
-            background-color: #dcfce7;
-            color: #166534;
-        }
-
-        .difficulty-intermediate {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
-
-        .difficulty-advanced {
-            background-color: #fee2e2;
-            color: #991b1b;
-        }
-
-        .vocab-item {
-            background: #f3f4f6;
-            padding: 8px 12px;
-            border-radius: 8px;
-            margin: 4px;
-            display: inline-block;
-        }
-        .dark .vocab-item {
-            background: #12393e;
-            color: #efeadb;
-            border: 1px solid #1f4a4d;
-        }
+        #stories-container { display: grid; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+        @media (min-width: 768px) { #stories-container { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+        @media (min-width: 1100px) { #stories-container { grid-template-columns: repeat(3, 1fr); } }
+        .story-card { display: flex; flex-direction: column; padding: 1.25rem; border-radius: 1rem; background: #0f3338; }
+        .story-card[hidden] { display: none; }
+        @media (min-width: 768px) { .story-card { padding: 1.5rem; } }
+        .story-card h2 { font-size: 1.375rem; line-height: 1.2; }
+        .story-card h2 a:hover { color: #ffc53d; }
+        .story-meta { display: flex; flex-wrap: wrap; gap: 0.125rem 0.875rem; margin-top: 0.5rem; font-size: 0.875rem; color: #b9c9c4; }
+        .story-meta strong { font-weight: 600; text-transform: capitalize; }
+        .difficulty-beginner { color: #86efac; }
+        .difficulty-intermediate { color: #ffc53d; }
+        .difficulty-advanced { color: #ffa6b7; }
+        .story-excerpt { margin-top: 0.75rem; line-height: 1.6; color: #efeadb; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+        .story-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 1rem; }
+        .story-actions > * { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1.125rem; border-radius: 0.5rem; font-weight: 600; }
+        .story-read { background: #ffc53d; color: #08262b; }
+        .story-read:hover { background: #ffda7a; }
+        .play-story-btn { background: #1f4a4d; color: #f7f3e8; }
+        .play-story-btn:hover { background: #3d5f5e; }
+        .stories-error { grid-column: 1 / -1; text-align: center; padding: 3rem 0; }
+        .stories-error p { margin-bottom: 1.5rem; font-size: 1.125rem; }
 
         /* Hide scrollbar but keep functionality */
         .scrollbar-hide {
@@ -122,21 +99,6 @@
             flex-shrink: 0;
         }
 
-        .story-content {
-            line-height: 1.8;
-        }
-
-        .expanded {
-            max-height: 10000px;
-        }
-
-        .collapsed {
-            max-height: 200px;
-            overflow: hidden;
-            /* Fades the text itself, so it works on light and dark panels alike */
-            mask-image: linear-gradient(to bottom, #000 70%, transparent);
-        }
-
         .filter-btn {
             transition: all 0.2s;
         }
@@ -151,7 +113,7 @@
         .dark .filter-btn:not(.active) {
             background-color: #12393e;
             border-color: #1f4a4d;
-            color: #90a9a6;
+            color: #dcdfd3;
         }
 
         .dark .filter-btn:not(.active):hover {
@@ -166,7 +128,7 @@
     <main id="main-content">
 
     <!-- Header -->
-    <header class="py-12 px-4 bg-gradient-to-r from-purple-600 to-blue-600 dark:from-indigo-900 dark:to-blue-900 text-white">
+    <header class="py-8 md:py-12 px-4 bg-gradient-to-r from-purple-600 to-blue-600 dark:from-indigo-900 dark:to-blue-900 text-white">
         <div class="container mx-auto max-w-6xl text-center">
             <h1 class="text-3xl md:text-5xl font-bold mb-4 whitespace-nowrap">
                 <iconify-icon icon="lucide:palmtree"></iconify-icon> Tropical Story Corner <iconify-icon icon="lucide:book-open"></iconify-icon>
@@ -181,31 +143,31 @@
     </header>
 
     <!-- Filter Section -->
-    <section class="py-6 px-4 bg-white dark:bg-slate-900 shadow-md sticky top-[73px] z-40 border-b dark:border-slate-800">
+    <section class="py-3 px-4 bg-white dark:bg-slate-900 shadow-md sticky top-16 z-40 border-b dark:border-slate-800">
         <div class="container mx-auto max-w-6xl">
-            <div class="flex md:flex-wrap gap-3 md:justify-center items-center overflow-x-auto pb-2 scrollbar-hide">
-                <button class="filter-btn active px-4 py-2 rounded-full border-2 border-gray-300 dark:border-transparent" data-filter="all">
+            <div class="flex md:flex-wrap gap-3 md:justify-center items-center overflow-x-auto py-1 scrollbar-hide">
+                <button type="button" aria-pressed="true" class="filter-btn active px-4 py-2 rounded-full border-2 border-gray-300 dark:border-transparent" data-filter="all">
                     All Stories
                 </button>
-                <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="beginner">
+                <button type="button" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="beginner">
                     Beginner
                 </button>
-                <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="intermediate">
+                <button type="button" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="intermediate">
                     Intermediate
                 </button>
-                <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="advanced">
+                <button type="button" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="advanced">
                     Advanced
                 </button>
-                <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="family">
+                <button type="button" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="family">
                     🏠 Family
                 </button>
-                <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="ocean">
+                <button type="button" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="ocean">
                     <iconify-icon icon="lucide:waves"></iconify-icon> Ocean
                 </button>
-                <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="food">
+                <button type="button" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="food">
                     <iconify-icon icon="lucide:utensils"></iconify-icon> Food
                 </button>
-                <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="culture">
+                <button type="button" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 dark:border-slate-700" data-filter="culture">
                     <iconify-icon icon="lucide:flower-2"></iconify-icon> Culture
                 </button>
             </div>
@@ -213,16 +175,19 @@
     </section>
 
     <!-- Stories Grid -->
-    <section class="py-12 px-4">
+    <section class="py-8 px-4">
         <div class="container mx-auto max-w-6xl">
-            <div id="stories-container" class="grid grid-cols-1 gap-8">
-                <!-- Stories will be dynamically loaded here -->
+            <ul id="stories-container">
+                <li class="stories-error"><p>Loading stories...</p></li>
+            </ul>
+            <div class="mt-8 text-center">
+                <button id="show-more-stories" type="button" class="hidden hp-btn hp-btn-quiet"></button>
             </div>
 
             <!-- No Results Message -->
             <div id="no-results" class="hidden text-center py-12">
-                <p class="text-2xl text-gray-600 mb-4"><iconify-icon icon="lucide:search"></iconify-icon> No stories found</p>
-                <p class="text-gray-500">Try selecting a different filter</p>
+                <p class="text-2xl text-slate-100 mb-4"><iconify-icon icon="lucide:search"></iconify-icon> No stories found</p>
+                <p class="text-slate-300">Try selecting a different filter</p>
             </div>
         </div>
     </section>
@@ -232,7 +197,6 @@
 
     <!-- Scripts -->
     <script defer src="js/components/supabase-api-loader.js"></script>
-    <script defer src="js/elevenlabs-speech.js"></script>
     <script defer src="js/main.js"></script>
     <script defer src="js/components/stories-page.js"></script>
 </body>

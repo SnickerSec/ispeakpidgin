@@ -1306,6 +1306,7 @@ h1, h2, .font-display {
     font-weight: 700;
     transition: background-color 0.15s ease;
 }
+.hp-btn.hidden { display: none; }
 .hp-btn:hover { background: #ffda7a; }
 .hp-btn-quiet { background: #1f4a4d; color: #f7f3e8; }
 .hp-btn-quiet:hover { background: #3d5f5e; }

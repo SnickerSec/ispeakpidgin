@@ -337,7 +337,7 @@ ${headContent}
     ${navigation}
 
     <!-- Back to Phrases Button -->
-    <div class="bg-white dark:bg-slate-800 border-b dark:border-slate-700 transition-colors">
+    <div role="navigation" aria-label="Breadcrumb" class="bg-white dark:bg-slate-800 border-b dark:border-slate-700 transition-colors">
         <div class="container mx-auto px-4 py-4">
             <a href="/phrases.html" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full hover:from-purple-700 hover:to-blue-700 transition-all shadow-lg hover:shadow-xl font-semibold">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
