@@ -37,7 +37,7 @@
     <meta name="twitter:image:alt" content="ChokePidgin.com - 750+ Hawaiian Pidgin Words & Phrases">
 
     <!-- Mobile Optimization -->
-    <meta name="theme-color" content="#667eea">
+    <meta name="theme-color" content="#08262b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -344,7 +344,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Paytone+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS (Development CDN - For production, build locally) -->
     <link href="css/tailwind.css" rel="stylesheet">
@@ -407,28 +407,20 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-gray-50 dark:bg-slate-900 transition-colors duration-300">
+<body class="min-h-screen">
     <!-- NAVIGATION_PLACEHOLDER -->
     <main id="main-content">
 
-    <!-- Hero Section -->
-    <section id="home" class="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-indigo-950 dark:to-slate-900 text-white py-20 px-4 relative overflow-hidden">
-        <div class="absolute inset-0 bg-black/10"></div>
-        <div class="container mx-auto relative z-10">
-            <div class="text-center max-w-4xl mx-auto">
-                <h1 class="text-4xl md:text-6xl font-bold mb-6">
-                    E Komo Mai!
-                </h1>
-                <p class="text-xl md:text-2xl mb-4 text-blue-100 dark:text-blue-200">
-                    Learn Hawaiian Pidgin English da easy way, brah! <iconify-icon icon="lucide:waves"></iconify-icon>
-                </p>
-                <p class="text-lg text-blue-100 dark:text-blue-300 mb-8">
-                    Master authentic Hawaiian slang, island expressions, and local Pidgin spoken by real locals
-                </p>
-                <!-- Quick translate: submits to translator.html?q= without JS; main.js answers inline -->
-                <form id="hero-translate-form" action="translator.html" method="get" class="max-w-2xl mx-auto">
+    <!-- Hero: translate box + Word of the Day -->
+    <section id="home" class="hp-wrap hp-hero">
+        <div class="hp-hero-main">
+            <h1>E Komo Mai!</h1>
+            <p class="hp-lede">Learn Hawaiian Pidgin English da easy way, brah!</p>
+            <p class="hp-sub">Master authentic Hawaiian slang, island expressions, and local Pidgin spoken by real locals</p>
+            <!-- Quick translate: submits to translator.html?q= without JS; main.js answers inline -->
+            <form id="hero-translate-form" action="translator.html" method="get" class="hp-translate">
                     <label for="hero-translate-input" class="sr-only">English text to translate into Pidgin</label>
-                    <div class="flex flex-col sm:flex-row gap-2 bg-slate-900/60 p-2 rounded-xl border border-white/20 shadow-xl">
+                    <div class="hp-translate-bar">
                         <input id="hero-translate-input" name="q" type="text" maxlength="200" autocomplete="off" required
                             placeholder="Type English, like &ldquo;I don&rsquo;t care&rdquo;"
                             class="flex-1 min-w-0 bg-transparent text-white placeholder:text-slate-400 px-4 py-3 text-lg rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400">
@@ -436,632 +428,269 @@
                             <iconify-icon icon="lucide:languages" class="text-xl"></iconify-icon> Translate
                         </button>
                     </div>
-                    <div id="hero-translate-result" hidden aria-live="polite" class="mt-3 text-left bg-slate-900/60 border border-amber-400/40 rounded-xl px-5 py-4">
-                        <p class="text-xs uppercase tracking-wide text-amber-300 font-semibold mb-1">In Pidgin</p>
+                    <div id="hero-translate-result" hidden aria-live="polite" class="mt-3 text-left bg-slate-950 rounded-lg px-5 py-4">
+                        <p class="text-sm text-amber-300 font-semibold mb-1">In Pidgin</p>
                         <p id="hero-translate-output" class="text-2xl font-bold text-white"></p>
                         <a id="hero-translate-more" href="translator.html" class="inline-block mt-2 text-sm text-amber-300 hover:text-amber-200 underline underline-offset-4">Open in the full translator &rarr;</a>
                     </div>
                 </form>
-                <div class="mt-6 flex flex-col sm:flex-row gap-x-6 gap-y-2 justify-center items-center text-sm text-blue-100 dark:text-blue-300">
-                    <a href="dictionary.html" class="underline underline-offset-4 decoration-white/40 hover:decoration-white"><iconify-icon icon="lucide:book-open"></iconify-icon> Browse the dictionary</a>
-                    <a href="pidgin-wordle.html" class="underline underline-offset-4 decoration-white/40 hover:decoration-white">Play today's Pidgin Wordle &rarr;</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <section class="py-12 px-4">
-        <div class="container mx-auto">
-
-            <!-- Daily Phrase Card -->
-            <div class="relative bg-gradient-to-br from-orange-100 via-yellow-50 to-pink-100 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 rounded-3xl shadow-2xl p-8 mb-12 max-w-4xl mx-auto border-2 border-orange-200 dark:border-slate-700 overflow-hidden">
-                <!-- Decorative tropical background elements -->
-                <div class="absolute inset-0 opacity-20">
-                    <div class="absolute top-4 left-4 text-6xl"><iconify-icon icon="lucide:flower-2"></iconify-icon></div>
-                    <div class="absolute top-8 right-8 text-4xl"><iconify-icon icon="lucide:waves"></iconify-icon></div>
-                    <div class="absolute bottom-4 left-8 text-5xl"><iconify-icon icon="lucide:waves"></iconify-icon></div>
-                    <div class="absolute bottom-8 right-4 text-4xl"><iconify-icon icon="lucide:leaf"></iconify-icon></div>
-                </div>
-
-                <!-- Header with refresh button -->
-                <div class="relative z-10 flex justify-between items-start mb-8">
-                    <div class="flex-1"></div>
-                    <div class="inline-block bg-gradient-to-r from-orange-400 to-pink-400 rounded-full px-8 py-4 shadow-lg">
-                        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-center text-white drop-shadow-lg whitespace-nowrap">
-                            <iconify-icon icon="lucide:palmtree"></iconify-icon> Today's Pidgin Phrase
-                        </h2>
-                    </div>
-                    <div class="flex-1 flex justify-end">
-                        <!-- Removed small refresh icon -->
-                    </div>
-                </div>
-
-                <div id="daily-phrase" class="text-center relative z-10">
-                    <!-- Main phrase with tropical styling -->
-                    <div class="bg-white/90 dark:bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-6 shadow-xl border-2 border-yellow-300 dark:border-yellow-500/50">
-                        <p class="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 dark:from-blue-400 dark:to-teal-400 bg-clip-text text-transparent mb-4 drop-shadow-sm" id="phrase-pidgin">Howzit, brah!</p>
-                        <p class="text-xl sm:text-2xl text-gray-700 dark:text-slate-200 mb-4 font-medium" id="phrase-english">How are you, friend!</p>
-                        <p class="text-base sm:text-lg text-gray-600 dark:text-slate-400 italic leading-relaxed" id="phrase-usage">A casual greeting used among friends in Hawaii</p>
-                    </div>
-
-                    <!-- Action buttons -->
-                    <div class="flex flex-col gap-3 justify-center items-center">
-                        <div class="flex flex-row gap-2 justify-center">
-                            <button id="speak-phrase" class="bg-gradient-to-r from-blue-500 to-teal-500 text-white px-4 sm:px-8 py-3 rounded-full hover:scale-105 transition-transform font-bold shadow-lg border-2 border-blue-300 text-sm sm:text-base">
-                                <iconify-icon icon="lucide:volume-2"></iconify-icon> Hear Island Voice
-                            </button>
-                            <button id="share-phrase" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 sm:px-8 py-3 rounded-full hover:scale-105 transition-transform font-bold shadow-lg border-2 border-purple-300 text-sm sm:text-base">
-                                <iconify-icon icon="lucide:heart"></iconify-icon> Share Phrase
-                            </button>
-                        </div>
-                        <button id="generate-phrase" class="bg-gradient-to-r from-green-500 to-teal-500 text-white px-3 sm:px-6 py-3 rounded-full hover:scale-105 transition-transform font-bold shadow-lg border-2 border-green-300 whitespace-nowrap">
-                            <iconify-icon icon="lucide:dices"></iconify-icon> Generate New Phrase
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Word of the Day Card (Supabase) -->
-            <div class="relative bg-gradient-to-br from-purple-100 via-indigo-50 to-blue-100 dark:from-indigo-900 dark:via-slate-900 dark:to-blue-900 rounded-3xl shadow-2xl p-8 mb-12 max-w-4xl mx-auto border-2 border-purple-200 dark:border-purple-500/50 overflow-hidden">
-                <!-- Decorative background elements -->
-                <div class="absolute inset-0 opacity-20">
-                    <div class="absolute top-4 left-4 text-6xl"><iconify-icon icon="lucide:book-open"></iconify-icon></div>
-                    <div class="absolute top-8 right-8 text-4xl"><iconify-icon icon="lucide:star"></iconify-icon></div>
-                    <div class="absolute bottom-4 left-8 text-5xl"><iconify-icon icon="lucide:heart"></iconify-icon></div>
-                    <div class="absolute bottom-8 right-4 text-4xl"><iconify-icon icon="lucide:waves"></iconify-icon></div>
-                </div>
-
-                <!-- Header -->
-                <div class="relative z-10 flex justify-center mb-8">
-                    <div class="inline-block bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full px-8 py-4 shadow-lg border border-white/20">
-                        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-center text-white drop-shadow-lg whitespace-nowrap">
-                            <iconify-icon icon="lucide:book-open"></iconify-icon> Word of the Day
-                        </h2>
-                    </div>
-                </div>
-
-                <div id="word-of-day" class="text-center relative z-10">
-                    <!-- Loading state -->
-                    <div id="wod-loading" class="py-8">
-                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
-                        <p class="mt-4 text-gray-600">Loading word...</p>
-                    </div>
-
-                    <!-- Word content (hidden initially) -->
-                    <div id="wod-content" class="hidden">
-                        <div class="bg-white/90 dark:bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-6 shadow-xl border-2 border-purple-300 dark:border-purple-500/50">
-                            <p class="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent mb-4 drop-shadow-sm" id="wod-pidgin">Loading...</p>
-                            <p class="text-xl sm:text-2xl text-gray-700 dark:text-gray-200 mb-4 font-medium" id="wod-english"></p>
-                            <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 italic leading-relaxed" id="wod-pronunciation"></p>
-                            <p class="text-base text-gray-500 dark:text-gray-400 mt-3" id="wod-example"></p>
-                        </div>
-
-                        <!-- Category badge -->
-                        <div class="mb-4">
-                            <span id="wod-category" class="inline-block px-4 py-2 bg-purple-200 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 rounded-full font-medium text-sm"></span>
-                            <span id="wod-difficulty" class="inline-block px-4 py-2 bg-indigo-200 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300 rounded-full font-medium text-sm ml-2"></span>
-                            <a id="wod-olelo" hidden href="pidgin-vs-hawaiian.html" class="olelo-badge ml-2 align-middle" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi</a>
-                        </div>
-
-                        <!-- Action buttons -->
-                        <div class="flex flex-col gap-3 justify-center items-center">
-                            <div class="flex flex-row gap-2 justify-center">
-                                <button id="speak-wod" class="bg-gradient-to-r from-purple-500 to-indigo-500 text-white px-4 sm:px-8 py-3 rounded-full hover:scale-105 transition-transform font-bold shadow-lg border-2 border-purple-300 dark:border-purple-500/50 text-sm sm:text-base">
-                                    <iconify-icon icon="lucide:volume-2"></iconify-icon> Hear It
-                                </button>
-                                <button id="notify-wod" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-4 sm:px-8 py-3 rounded-full hover:scale-105 transition-transform font-bold shadow-lg border-2 border-pink-300 dark:border-pink-500/50 text-sm sm:text-base">
-                                    <iconify-icon icon="lucide:bell"></iconify-icon> Notify Me
-                                </button>
-                                <a id="wod-link" href="#" class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-4 sm:px-8 py-3 rounded-full hover:scale-105 transition-transform font-bold shadow-lg border-2 border-blue-300 dark:border-blue-500/50 text-sm sm:text-base">
-                                    <iconify-icon icon="lucide:book-open"></iconify-icon> Full Entry
-                                </a>
-                            </div>
-                            <button id="new-wod" class="bg-gradient-to-r from-green-500 to-teal-500 text-white px-3 sm:px-6 py-3 rounded-full hover:scale-105 transition-transform font-bold shadow-lg border-2 border-green-300 whitespace-nowrap">
-                                <iconify-icon icon="lucide:dices"></iconify-icon> Random Word
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cheat Sheet Callout -->
-            <div class="bg-gradient-to-r from-green-500 via-teal-500 to-blue-500 dark:from-emerald-900 dark:via-teal-900 dark:to-blue-900 rounded-3xl shadow-2xl p-8 mb-12 max-w-4xl mx-auto text-white relative overflow-hidden border dark:border-teal-700">
-                <div class="absolute inset-0 opacity-20">
-                    <div class="absolute top-4 right-4 text-6xl"><iconify-icon icon="lucide:clipboard"></iconify-icon></div>
-                    <div class="absolute bottom-4 left-4 text-5xl"><iconify-icon icon="lucide:printer"></iconify-icon></div>
-                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-9xl opacity-20"><iconify-icon icon="lucide:file-text"></iconify-icon></div>
-                </div>
-
-                <div class="relative z-10 text-center">
-                    <div class="inline-block bg-white/20 dark:bg-black/20 backdrop-blur-sm rounded-full px-4 py-2 mb-4 border border-white/30">
-                        <span class="text-sm font-bold uppercase tracking-wide"><iconify-icon icon="lucide:target"></iconify-icon> Free Download</span>
-                    </div>
-                    <h2 class="text-2xl md:text-4xl font-black mb-4">
-                        Hawaiian Pidgin Cheat Sheet
-                    </h2>
-                    <p class="text-xl md:text-2xl mb-2 font-semibold">
-                        75+ Essential Phrases • Grammar Rules • Example Conversations
-                    </p>
-                    <p class="text-lg mb-6 text-white/90 dark:text-white/80">
-                        One-page quick reference guide - Perfect for printing or saving to your phone!
-                    </p>
-                    <div class="flex justify-center">
-                        <a href="cheat-sheet.html" class="bg-white dark:bg-slate-800 text-teal-600 dark:text-teal-400 px-8 py-4 rounded-full font-bold hover:bg-blue-50 dark:hover:bg-slate-700 transition shadow-xl hover:scale-105 transform text-lg border dark:border-teal-700">
-                            <iconify-icon icon="lucide:clipboard"></iconify-icon> View Cheat Sheet
-                        </a>
-                    </div>
-                    <p class="text-xs sm:text-sm mt-4 text-white/80 whitespace-nowrap">
-                        ✓ Print-friendly  ✓ Share on social  ✓ 100% Free
-                    </p>
-                </div>
-            </div>
-
-            <!-- Popular Expressions (static SEO cards + live random phrases) -->
-            <div id="popular-expressions" class="mb-12 max-w-6xl mx-auto">
-                <div class="text-center mb-8">
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-3">Popular Pidgin Expressions</h2>
-                    <p class="text-lg text-gray-700 dark:text-slate-300 max-w-3xl mx-auto">
-                        The slang locals use every day, from "howzit" to "da kine," with pronunciations and examples.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist" aria-label="Filter expressions">
-                    <button type="button" role="tab" data-phrase-tab="all" aria-selected="true" class="phrase-tab px-4 py-2 rounded-full text-sm font-semibold border transition bg-slate-800 text-slate-200 border-slate-600 hover:border-purple-400 aria-selected:bg-purple-600 aria-selected:text-white aria-selected:border-purple-600">All</button>
-                    <button type="button" role="tab" data-phrase-tab="greetings" aria-selected="false" class="phrase-tab px-4 py-2 rounded-full text-sm font-semibold border transition bg-slate-800 text-slate-200 border-slate-600 hover:border-purple-400 aria-selected:bg-purple-600 aria-selected:text-white aria-selected:border-purple-600">Greetings & People</button>
-                    <button type="button" role="tab" data-phrase-tab="food" aria-selected="false" class="phrase-tab px-4 py-2 rounded-full text-sm font-semibold border transition bg-slate-800 text-slate-200 border-slate-600 hover:border-purple-400 aria-selected:bg-purple-600 aria-selected:text-white aria-selected:border-purple-600">Food</button>
-                    <button type="button" role="tab" data-phrase-tab="everyday" aria-selected="false" class="phrase-tab px-4 py-2 rounded-full text-sm font-semibold border transition bg-slate-800 text-slate-200 border-slate-600 hover:border-purple-400 aria-selected:bg-purple-600 aria-selected:text-white aria-selected:border-purple-600">Everyday</button>
-                    <button type="button" role="tab" data-phrase-tab="random" aria-selected="false" class="phrase-tab px-4 py-2 rounded-full text-sm font-semibold border transition bg-slate-800 text-slate-200 border-slate-600 hover:border-purple-400 aria-selected:bg-purple-600 aria-selected:text-white aria-selected:border-purple-600">Surprise Me</button>
-                </div>
-
-                <div id="popular-expressions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <a href="what-does-howzit-mean.html" data-phrase-category="greetings" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Howzit</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">HOW-zit</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian slang greeting meaning "How's it going?" or "What's up?"</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Howzit, brah!"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Complete guide to this greeting</p>
-                    </a>
-
-                    <a href="what-does-da-kine-mean.html" data-phrase-category="everyday" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Da Kine</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">dah KYNE</p>
-                        <p class="text-gray-700 dark:text-slate-300">Universal Hawaiian slang for "the thing" when you can't remember the word</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Pass me da kine over there"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Learn more with 15+ examples</p>
-                    </a>
-
-                    <a href="what-does-shoots-mean.html" data-phrase-category="everyday" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Shoots</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">SHOOTS</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian slang for "okay," "sounds good," or "let's do it"</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Wanna grab lunch? - Shoots!"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ See all the ways to use "shoots"</p>
-                    </a>
-
-                    <a href="what-does-ono-grindz-mean.html" data-phrase-category="food" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Ono Grindz</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">OH-no GRINDZ</p>
-                        <p class="text-gray-700 dark:text-slate-300">Local Hawaiian slang for delicious food</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Dis plate lunch get ono grindz!"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Master this essential food phrase</p>
-                    </a>
-
-                    <a href="what-does-pau-hana-mean.html" data-phrase-category="everyday" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Pau Hana <span class="olelo-badge align-middle ml-1" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi</span></h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">POW HA-nah</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian slang meaning "finished work" or after-work happy hour</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Let's grab drinks for pau hana!"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Discover pau hana culture</p>
-                    </a>
-
-                    <a href="what-does-broke-da-mouth-mean.html" data-phrase-category="food" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Broke Da Mouth</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">BROKE dah MOWT</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian slang for extremely delicious food</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Dat poke was so ono, broke da mouth!"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Learn this food compliment</p>
-                    </a>
-
-                    <a href="what-does-brah-mean.html" data-phrase-category="greetings" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Brah</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">BRAH</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian slang for "brother," "friend," or "dude"</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Eh brah, you like go beach?"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ How and when to say "brah"</p>
-                    </a>
-
-                    <a href="what-does-shaka-mean.html" data-phrase-category="greetings" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Shaka</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">SHAH-kah</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian hand gesture and greeting meaning "hang loose"</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "He gave me shaka from his car"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Origins of the shaka sign</p>
-                    </a>
-
-                    <a href="what-does-grindz-mean.html" data-phrase-category="food" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Grindz</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">GRINDZ</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian slang for food or eating</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Where da grindz at?"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Complete food culture guide</p>
-                    </a>
-
-                    <a href="what-does-pau-mean.html" data-phrase-category="everyday" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Pau <span class="olelo-badge align-middle ml-1" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi</span></h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">POW</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian slang for finished or done</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "You pau with work?"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Learn when and how to use it</p>
-                    </a>
-
-                    <a href="what-does-choke-mean.html" data-phrase-category="everyday" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Choke</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">CHOKE</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian slang for a lot or plenty</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Get choke people at da beach"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Master this abundance word</p>
-                    </a>
-
-                    <a href="what-does-talk-story-mean.html" data-phrase-category="everyday" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Talk Story</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">TAWK STOR-ee</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian slang for chat or have a conversation</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Come, we talk story"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Hawaii's art of conversation</p>
-                    </a>
-
-                    <a href="what-does-mahalo-mean.html" data-phrase-category="greetings" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">Mahalo <span class="olelo-badge align-middle ml-1" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi</span></h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">mah-HA-lo</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian word for thank you (universal in Hawaii)</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "Mahalo for your help!"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ Gratitude the Hawaiian way</p>
-                    </a>
-
-                    <a href="what-does-no-worry-mean.html" data-phrase-category="everyday" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow block border border-transparent dark:border-slate-700 hover:border-green-500 dark:hover:border-green-500">
-                        <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-2">No Worry</h3>
-                        <p class="text-gray-600 dark:text-slate-400 italic mb-2">NO WUR-ee</p>
-                        <p class="text-gray-700 dark:text-slate-300">Hawaiian Pidgin for don't worry or no problem</p>
-                        <p class="text-sm text-gray-500 dark:text-slate-400 mt-2">Example: "No worry, brah, I got you"</p>
-                        <p class="text-sm text-green-600 dark:text-green-400 font-bold mt-3">→ The island's laid-back philosophy</p>
-                    </a>
-                </div>
-
-                <div id="essential-phrases-grid" hidden class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Random phrases from Supabase, loaded by main.js -->
-                </div>
-
-                <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-                    <a href="dictionary.html" class="inline-block text-center bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-3 rounded-full font-bold hover:scale-105 transition-transform shadow-lg">
-                        <iconify-icon icon="lucide:book-open"></iconify-icon> Browse Full Dictionary
-                    </a>
-                    <a href="phrases.html" class="inline-block text-center bg-white dark:bg-slate-800 text-purple-700 dark:text-purple-300 border-2 border-purple-300 dark:border-slate-600 px-8 py-3 rounded-full font-bold hover:scale-105 transition-transform">
-                        <iconify-icon icon="lucide:message-square"></iconify-icon> Browse All Phrases
-                    </a>
-                </div>
-            </div>
-
-            <!-- High Impact Quiz CTA -->
-            <div class="bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 dark:from-yellow-700 dark:via-orange-800 dark:to-red-900 rounded-3xl shadow-2xl p-1 md:p-2 mb-12 max-w-5xl mx-auto transform hover:scale-[1.02] transition-transform duration-300 border dark:border-orange-800">
-                <div class="bg-white/10 dark:bg-black/20 backdrop-blur-md rounded-[1.4rem] p-8 md:p-12 text-center text-white relative overflow-hidden">
-                    <!-- Animated background icons -->
-                    <div class="absolute top-4 left-4 text-6xl opacity-20 animate-bounce"><iconify-icon icon="lucide:target"></iconify-icon></div>
-                    <div class="absolute bottom-4 right-4 text-6xl opacity-20 animate-pulse"><iconify-icon icon="lucide:trophy"></iconify-icon></div>
-                    
-                    <div class="relative z-10">
-                        <span class="bg-white/20 dark:bg-black/40 backdrop-blur-sm text-white px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest mb-4 inline-block border border-white/30">Ultimate Island Test</span>
-                        <h2 class="text-3xl md:text-5xl font-black mb-6 drop-shadow-lg">How Local You Stay? <iconify-icon icon="lucide:help-circle"></iconify-icon></h2>
-                        <p class="text-xl md:text-2xl mb-8 text-white/90 dark:text-white/80 font-medium max-w-2xl mx-auto">
-                            Test your knowledge of Hawaiian Pidgin and local culture with our viral quiz. Are you one real kamaʻāina or just one mainland haole?
-                        </p>
-                        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                            <a href="how-local-you-stay.html" class="bg-white dark:bg-slate-800 text-orange-600 dark:text-orange-400 px-10 py-4 rounded-2xl font-black text-xl hover:bg-orange-50 dark:hover:bg-slate-700 transition shadow-2xl flex items-center gap-2 border dark:border-orange-700">
-                                <iconify-icon icon="lucide:rocket"></iconify-icon> Start the Quiz Now!
-                            </a>
-                            <span class="text-white/80 font-bold italic">Join 10,000+ others!</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Feature Cards (Remaining 3) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 max-w-7xl mx-auto">
-                <div class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 text-center hover:shadow-3xl transition-all transform hover:-translate-y-3 border-2 border-blue-200 dark:border-slate-700 relative overflow-hidden">
-                    <!-- Decorative background -->
-                    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-slate-900 dark:to-slate-800 opacity-70"></div>
-
-                    <div class="mb-6 flex justify-center relative z-10">
-                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center shadow-lg">
-                            <iconify-icon icon="lucide:languages" class="text-3xl text-white"></iconify-icon>
-                        </div>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3 text-gray-800 dark:text-white relative z-10"><iconify-icon icon="lucide:bot"></iconify-icon> AI-Powered Translation</h3>
-                    <p class="text-gray-700 dark:text-slate-300 mb-6 relative z-10 text-lg">Advanced AI translator powered by Google Gemini for authentic Hawaiian Pidgin conversions</p>
-                    <a href="translator.html" class="inline-block bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-4 py-2 rounded-xl hover:scale-105 transition-transform font-semibold shadow-lg relative z-10 whitespace-nowrap text-xs"><iconify-icon icon="lucide:sparkles"></iconify-icon> Try AI Translator</a>
-                </div>
-                <div class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 text-center hover:shadow-3xl transition-all transform hover:-translate-y-3 border-2 border-green-200 dark:border-slate-700 relative overflow-hidden">
-                    <!-- Decorative background -->
-                    <div class="absolute inset-0 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-slate-900 dark:to-slate-800 opacity-70"></div>
-
-                    <div class="text-6xl mb-6 relative z-10"><iconify-icon icon="lucide:waves"></iconify-icon></div>
-                    <h3 class="text-2xl font-bold mb-3 text-gray-800 dark:text-white relative z-10"><iconify-icon icon="lucide:leaf"></iconify-icon> Island Learning</h3>
-                    <p class="text-gray-700 dark:text-slate-300 mb-6 relative z-10 text-lg">30+ tropical lessons from keiki (beginner) to kahu (advanced) with progress tracking</p>
-                    <a href="learning-hub.html" class="inline-block bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-2 rounded-xl hover:scale-105 transition-transform font-semibold shadow-lg relative z-10 whitespace-nowrap text-xs"><iconify-icon icon="lucide:leaf"></iconify-icon> Start Island Journey</a>
-                </div>
-                <div class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 text-center hover:shadow-3xl transition-all transform hover:-translate-y-3 border-2 border-purple-200 dark:border-slate-700 relative overflow-hidden">
-                    <!-- Decorative background -->
-                    <div class="absolute inset-0 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-slate-900 dark:to-slate-800 opacity-70"></div>
-
-                    <div class="text-6xl mb-6 relative z-10"><iconify-icon icon="lucide:book-open"></iconify-icon></div>
-                    <h3 class="text-2xl font-bold mb-3 text-gray-800 dark:text-white relative z-10"><iconify-icon icon="lucide:flower-2"></iconify-icon> Cultural Dictionary</h3>
-                    <p class="text-gray-700 dark:text-slate-300 mb-6 relative z-10 text-lg">650+ terms with authentic pronunciations and deep cultural connections to island life</p>
-                    <a href="dictionary.html" class="inline-block bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-2 rounded-xl hover:scale-105 transition-transform font-semibold shadow-lg relative z-10 whitespace-nowrap text-xs"><iconify-icon icon="lucide:flower-2"></iconify-icon> Explore Dictionary</a>
-                </div>
-            </div>
-
-            <!-- Games Section -->
-            <div class="bg-gradient-to-br from-green-500 via-teal-500 to-blue-600 rounded-3xl shadow-2xl p-8 mb-12 max-w-5xl mx-auto text-white relative overflow-hidden">
-                <div class="absolute inset-0 opacity-20">
-                    <div class="absolute top-4 left-4 text-6xl"><iconify-icon icon="lucide:gamepad-2"></iconify-icon></div>
-                    <div class="absolute bottom-4 right-4 text-5xl"><iconify-icon icon="lucide:trophy"></iconify-icon></div>
-                    <div class="absolute top-1/2 right-8 text-4xl"><iconify-icon icon="lucide:target"></iconify-icon></div>
-                </div>
-
-                <div class="relative z-10">
-                    <div class="text-center mb-8">
-                        <h2 class="text-2xl md:text-4xl font-bold mb-2"><iconify-icon icon="lucide:gamepad-2"></iconify-icon> Learn Through Play</h2>
-                        <p class="text-lg text-green-100">Master Hawaiian Pidgin with fun word games!</p>
-                    </div>
-
-                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
-                        <a href="pidgin-wordle.html" class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center hover:bg-white/30 transition group">
-                            <img src="assets/images/wordle-icon.webp" alt="Wordle" loading="lazy" class="w-12 h-12 mx-auto mb-2 group-hover:scale-110 transition">
-                            <h3 class="font-bold">Wordle</h3>
-                            <p class="text-sm text-green-100">Daily puzzle</p>
-                        </a>
-                        <a href="pidgin-ear-trainer.html" class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center hover:bg-white/30 transition group relative">
-                            <span class="absolute -top-1 -right-1 bg-yellow-400 text-yellow-900 text-[8px] font-black px-1.5 py-0.5 rounded-full shadow-sm">NEW</span>
-                            <div class="text-4xl mb-2 group-hover:scale-110 transition text-white"><iconify-icon icon="lucide:headset"></iconify-icon></div>
-                            <h3 class="font-bold">Ear Trainer</h3>
-                            <p class="text-sm text-green-100">Listen & Guess</p>
-                        </a>
-                        <a href="pidgin-hangman.html" class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center hover:bg-white/30 transition group">
-                            <div class="text-4xl mb-2 group-hover:scale-110 transition"><iconify-icon icon="lucide:type"></iconify-icon></div>
-                            <h3 class="font-bold">Hangman</h3>
-                            <p class="text-sm text-green-100">Classic game</p>
-                        </a>
-                        <a href="pidgin-crossword.html" class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center hover:bg-white/30 transition group">
-                            <div class="text-4xl mb-2 group-hover:scale-110 transition"><iconify-icon icon="lucide:sticky-note"></iconify-icon></div>
-                            <h3 class="font-bold">Crossword</h3>
-                            <p class="text-sm text-green-100">Word puzzles</p>
-                        </a>
-                        <a href="how-local-you-stay.html" class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center hover:bg-white/30 transition group">
-                            <div class="text-4xl mb-2 group-hover:scale-110 transition"><iconify-icon icon="lucide:heart"></iconify-icon></div>
-                            <h3 class="font-bold">Quiz</h3>
-                            <p class="text-sm text-green-100">Test yourself</p>
-                        </a>
-                    </div>
-
-                    <div class="text-center">
-                        <a href="games.html" class="inline-block bg-white text-teal-800 px-8 py-3 rounded-full font-bold hover:scale-105 transition shadow-lg">
-                            <iconify-icon icon="lucide:gamepad-2"></iconify-icon> View All Games
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Translator CTA Section -->
-    <section class="py-16 px-4 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);">
-        <div class="container mx-auto max-w-4xl relative z-10 text-center">
-            <div class="inline-block bg-white/40 dark:bg-slate-800/60 backdrop-blur-sm rounded-full px-8 py-4 border-2 border-blue-300 dark:border-slate-700 shadow-lg mb-6">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 dark:text-white drop-shadow-lg whitespace-nowrap">
-                    <iconify-icon icon="lucide:waves"></iconify-icon> Island Translator
-                </h2>
-            </div>
-            <p class="text-xl md:text-2xl text-gray-700 dark:text-slate-200 mb-8 font-medium drop-shadow-md">
-                AI-powered translation between English and Hawaiian Pidgin
+            <p class="hp-links">
+                <a href="dictionary.html">Browse the dictionary</a>
+                <a href="translator.html">Open the full translator</a>
+                <a href="pidgin-wordle.html">Play today's Pidgin Wordle</a>
             </p>
+        </div>
 
-            <div class="bg-white/90 dark:bg-slate-800 backdrop-blur-sm rounded-3xl p-10 shadow-2xl border-2 border-blue-300 dark:border-slate-700 mb-8">
-                <div class="grid md:grid-cols-3 gap-6 mb-8">
-                    <div class="text-center">
-                        <div class="text-5xl mb-3"><iconify-icon icon="lucide:bot"></iconify-icon></div>
-                        <h3 class="font-bold text-lg mb-2 dark:text-white">AI-Powered</h3>
-                        <p class="text-gray-600 dark:text-slate-400">Google Gemini AI for authentic, contextual translations</p>
-                    </div>
-                    <div class="text-center">
-                        <div class="text-5xl mb-3"><iconify-icon icon="lucide:target"></iconify-icon></div>
-                        <h3 class="font-bold text-lg mb-2 dark:text-white">Fuzzy Matching</h3>
-                        <p class="text-gray-600 dark:text-slate-400">Handles typos and spelling variations</p>
-                    </div>
-                    <div class="text-center">
-                        <div class="text-5xl mb-3"><iconify-icon icon="lucide:volume-2"></iconify-icon></div>
-                        <h3 class="font-bold text-lg mb-2 dark:text-white">Audio Pronunciation</h3>
-                        <p class="text-gray-600 dark:text-slate-400">Hear authentic Hawaiian Pidgin speech</p>
-                    </div>
+        <!-- Word of the Day (filled by word-of-day.js) -->
+        <aside id="word-of-day" class="hp-word" aria-label="Word of the Day">
+            <h2>Word of the Day</h2>
+            <p id="wod-loading">Loading word...</p>
+            <div id="wod-content" class="hidden">
+                <p id="wod-pidgin" class="font-display"></p>
+                <p id="wod-pronunciation"></p>
+                <p id="wod-english"></p>
+                <p id="wod-example"></p>
+                <p class="hp-word-tags"><span id="wod-category"></span><span id="wod-difficulty"></span><a id="wod-olelo" hidden href="pidgin-vs-hawaiian.html" class="olelo-badge ml-2 align-middle" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi</a></p>
+                <div class="hp-word-actions">
+                    <button id="speak-wod" type="button"><iconify-icon icon="lucide:volume-2"></iconify-icon> Hear It</button>
+                    <a id="wod-link" href="dictionary.html"><iconify-icon icon="lucide:book-open"></iconify-icon> Full Entry</a>
+                    <button id="new-wod" type="button"><iconify-icon icon="lucide:shuffle"></iconify-icon> Random Word</button>
+                    <button id="notify-wod" type="button"><iconify-icon icon="lucide:bell"></iconify-icon> Notify Me</button>
                 </div>
+            </div>
+        </aside>
+    </section>
 
-                <a href="translator.html" class="inline-block bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white px-12 py-5 rounded-2xl text-xl hover:scale-105 transition-transform font-bold shadow-2xl whitespace-nowrap">
-                    <iconify-icon icon="lucide:waves"></iconify-icon> Launch Full Translator
+    <!-- Today's phrase (filled by main.js) -->
+    <section class="hp-phrase">
+        <div class="hp-wrap">
+            <div id="daily-phrase">
+                <h2>Today's Pidgin Phrase</h2>
+                <p id="phrase-pidgin" class="font-display">Howzit, brah!</p>
+                <p id="phrase-english">How are you, friend!</p>
+                <p id="phrase-usage">A casual greeting used among friends in Hawaii</p>
+            </div>
+            <div class="hp-phrase-actions">
+                <button id="speak-phrase" type="button"><iconify-icon icon="lucide:volume-2"></iconify-icon> Hear Island Voice</button>
+                <button id="generate-phrase" type="button"><iconify-icon icon="lucide:shuffle"></iconify-icon> New Phrase</button>
+                <button id="share-phrase" type="button"><iconify-icon icon="lucide:share-2"></iconify-icon> Share Phrase</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Expressions (static SEO entries + live random phrases) -->
+    <section id="popular-expressions" class="hp-wrap hp-section">
+        <div class="hp-head">
+            <h2>Popular Pidgin Expressions</h2>
+            <p>The slang locals use every day, from "howzit" to "da kine," with pronunciations and examples.</p>
+        </div>
+        <div class="hp-tabs" role="tablist" aria-label="Filter expressions">
+                <button type="button" role="tab" data-phrase-tab="all" aria-selected="true" class="hp-tab">All</button>
+                <button type="button" role="tab" data-phrase-tab="greetings" aria-selected="false" class="hp-tab">Greetings &amp; People</button>
+                <button type="button" role="tab" data-phrase-tab="food" aria-selected="false" class="hp-tab">Food</button>
+                <button type="button" role="tab" data-phrase-tab="everyday" aria-selected="false" class="hp-tab">Everyday</button>
+                <button type="button" role="tab" data-phrase-tab="random" aria-selected="false" class="hp-tab">Surprise Me</button>
+        </div>
+        <div id="popular-expressions-grid" class="hp-entries">
+                <a href="what-does-howzit-mean.html" data-phrase-category="greetings" class="hp-entry">
+                    <h3>Howzit</h3>
+                    <p class="hp-say">HOW-zit</p>
+                    <p class="hp-def">Hawaiian slang greeting meaning "How's it going?" or "What's up?"</p>
+                    <p class="hp-eg">"Howzit, brah!"</p>
+                    <p class="hp-more">Complete guide to this greeting &rarr;</p>
                 </a>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6 text-left">
-                <div class="bg-white/80 dark:bg-slate-800 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-transparent dark:border-slate-700">
-                    <h3 class="font-bold text-lg mb-3 text-blue-700 dark:text-blue-400"><iconify-icon icon="lucide:sticky-note"></iconify-icon> Example Translations:</h3>
-                    <ul class="space-y-2 text-gray-700 dark:text-slate-300">
-                        <li><strong>English:</strong> How are you?<br><strong>Pidgin:</strong> Howzit?</li>
-                        <li><strong>English:</strong> The food is delicious<br><strong>Pidgin:</strong> Da grindz stay ono</li>
-                        <li><strong>English:</strong> I'm finished<br><strong>Pidgin:</strong> I stay pau</li>
-                    </ul>
-                </div>
-                <div class="bg-white/80 dark:bg-slate-800 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-transparent dark:border-slate-700">
-                    <h3 class="font-bold text-lg mb-3 text-purple-700 dark:text-purple-400"><iconify-icon icon="lucide:sparkles"></iconify-icon> Features:</h3>
-                    <ul class="space-y-2 text-gray-700 dark:text-slate-300">
-                        <li><iconify-icon icon="lucide:check-circle"></iconify-icon> Bidirectional translation (English ↔ Pidgin)</li>
-                        <li><iconify-icon icon="lucide:check-circle"></iconify-icon> 600+ dictionary entries</li>
-                        <li><iconify-icon icon="lucide:check-circle"></iconify-icon> Confidence scoring</li>
-                        <li><iconify-icon icon="lucide:check-circle"></iconify-icon> Translation history</li>
-                        <li><iconify-icon icon="lucide:check-circle"></iconify-icon> Example phrases library</li>
-                    </ul>
-                </div>
-            </div>
+                <a href="what-does-da-kine-mean.html" data-phrase-category="everyday" class="hp-entry">
+                    <h3>Da Kine</h3>
+                    <p class="hp-say">dah KYNE</p>
+                    <p class="hp-def">Universal Hawaiian slang for "the thing" when you can't remember the word</p>
+                    <p class="hp-eg">"Pass me da kine over there"</p>
+                    <p class="hp-more">Learn more with 15+ examples &rarr;</p>
+                </a>
+                <a href="what-does-shoots-mean.html" data-phrase-category="everyday" class="hp-entry">
+                    <h3>Shoots</h3>
+                    <p class="hp-say">SHOOTS</p>
+                    <p class="hp-def">Hawaiian slang for "okay," "sounds good," or "let's do it"</p>
+                    <p class="hp-eg">"Wanna grab lunch? - Shoots!"</p>
+                    <p class="hp-more">See all the ways to use "shoots" &rarr;</p>
+                </a>
+                <a href="what-does-ono-grindz-mean.html" data-phrase-category="food" class="hp-entry">
+                    <h3>Ono Grindz</h3>
+                    <p class="hp-say">OH-no GRINDZ</p>
+                    <p class="hp-def">Local Hawaiian slang for delicious food</p>
+                    <p class="hp-eg">"Dis plate lunch get ono grindz!"</p>
+                    <p class="hp-more">Master this essential food phrase &rarr;</p>
+                </a>
+                <a href="what-does-pau-hana-mean.html" data-phrase-category="everyday" class="hp-entry">
+                    <h3>Pau Hana <span class="olelo-badge align-middle ml-1" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi</span></h3>
+                    <p class="hp-say">POW HA-nah</p>
+                    <p class="hp-def">Hawaiian slang meaning "finished work" or after-work happy hour</p>
+                    <p class="hp-eg">"Let's grab drinks for pau hana!"</p>
+                    <p class="hp-more">Discover pau hana culture &rarr;</p>
+                </a>
+                <a href="what-does-broke-da-mouth-mean.html" data-phrase-category="food" class="hp-entry">
+                    <h3>Broke Da Mouth</h3>
+                    <p class="hp-say">BROKE dah MOWT</p>
+                    <p class="hp-def">Hawaiian slang for extremely delicious food</p>
+                    <p class="hp-eg">"Dat poke was so ono, broke da mouth!"</p>
+                    <p class="hp-more">Learn this food compliment &rarr;</p>
+                </a>
+                <a href="what-does-brah-mean.html" data-phrase-category="greetings" class="hp-entry">
+                    <h3>Brah</h3>
+                    <p class="hp-say">BRAH</p>
+                    <p class="hp-def">Hawaiian slang for "brother," "friend," or "dude"</p>
+                    <p class="hp-eg">"Eh brah, you like go beach?"</p>
+                    <p class="hp-more">How and when to say "brah" &rarr;</p>
+                </a>
+                <a href="what-does-shaka-mean.html" data-phrase-category="greetings" class="hp-entry">
+                    <h3>Shaka</h3>
+                    <p class="hp-say">SHAH-kah</p>
+                    <p class="hp-def">Hawaiian hand gesture and greeting meaning "hang loose"</p>
+                    <p class="hp-eg">"He gave me shaka from his car"</p>
+                    <p class="hp-more">Origins of the shaka sign &rarr;</p>
+                </a>
+                <a href="what-does-grindz-mean.html" data-phrase-category="food" class="hp-entry">
+                    <h3>Grindz</h3>
+                    <p class="hp-say">GRINDZ</p>
+                    <p class="hp-def">Hawaiian slang for food or eating</p>
+                    <p class="hp-eg">"Where da grindz at?"</p>
+                    <p class="hp-more">Complete food culture guide &rarr;</p>
+                </a>
+                <a href="what-does-pau-mean.html" data-phrase-category="everyday" class="hp-entry">
+                    <h3>Pau <span class="olelo-badge align-middle ml-1" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi</span></h3>
+                    <p class="hp-say">POW</p>
+                    <p class="hp-def">Hawaiian slang for finished or done</p>
+                    <p class="hp-eg">"You pau with work?"</p>
+                    <p class="hp-more">Learn when and how to use it &rarr;</p>
+                </a>
+                <a href="what-does-choke-mean.html" data-phrase-category="everyday" class="hp-entry">
+                    <h3>Choke</h3>
+                    <p class="hp-say">CHOKE</p>
+                    <p class="hp-def">Hawaiian slang for a lot or plenty</p>
+                    <p class="hp-eg">"Get choke people at da beach"</p>
+                    <p class="hp-more">Master this abundance word &rarr;</p>
+                </a>
+                <a href="what-does-talk-story-mean.html" data-phrase-category="everyday" class="hp-entry">
+                    <h3>Talk Story</h3>
+                    <p class="hp-say">TAWK STOR-ee</p>
+                    <p class="hp-def">Hawaiian slang for chat or have a conversation</p>
+                    <p class="hp-eg">"Come, we talk story"</p>
+                    <p class="hp-more">Hawaii's art of conversation &rarr;</p>
+                </a>
+                <a href="what-does-mahalo-mean.html" data-phrase-category="greetings" class="hp-entry">
+                    <h3>Mahalo <span class="olelo-badge align-middle ml-1" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi</span></h3>
+                    <p class="hp-say">mah-HA-lo</p>
+                    <p class="hp-def">Hawaiian word for thank you (universal in Hawaii)</p>
+                    <p class="hp-eg">"Mahalo for your help!"</p>
+                    <p class="hp-more">Gratitude the Hawaiian way &rarr;</p>
+                </a>
+                <a href="what-does-no-worry-mean.html" data-phrase-category="everyday" class="hp-entry">
+                    <h3>No Worry</h3>
+                    <p class="hp-say">NO WUR-ee</p>
+                    <p class="hp-def">Hawaiian Pidgin for don't worry or no problem</p>
+                    <p class="hp-eg">"No worry, brah, I got you"</p>
+                    <p class="hp-more">The island's laid-back philosophy &rarr;</p>
+                </a>
+        </div>
+        <div id="essential-phrases-grid" hidden class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Random phrases from Supabase, loaded by main.js -->
+        </div>
+        <div class="hp-actions">
+            <a href="dictionary.html" class="hp-btn">Browse Full Dictionary</a>
+            <a href="phrases.html" class="hp-btn hp-btn-quiet">Browse All Phrases</a>
         </div>
     </section>
 
-    <!-- What is Hawaiian Pidgin Section -->
-    <section class="py-12 px-4 bg-white dark:bg-slate-900">
-        <div class="container mx-auto max-w-4xl">
-            <div class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-slate-800 dark:to-slate-800 rounded-2xl p-8 shadow-lg border border-transparent dark:border-slate-700">
-                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-4">
-                    <span class="whitespace-nowrap">What is Hawaiian Pidgin?</span><br>
-                    <span class="whitespace-nowrap">(Not "Pigeon"! <iconify-icon icon="lucide:feather"></iconify-icon>)</span>
-                </h2>
-                <p class="text-lg text-gray-700 dark:text-slate-300 mb-4">
-                    <strong>Hawaiian Pidgin</strong> (often misspelled as "Hawaiian Pigeon") is Hawaii's unique creole language, also known as <strong>Hawaiian slang</strong> or Hawaii Creole English. It's not about birds - it's the vibrant local language spoken by over 600,000 people in Hawaii!
-                </p>
-                <p class="text-lg text-gray-700 dark:text-slate-300 mb-4">
-                    Born on sugar plantations in the 1800s, Hawaiian Pidgin blends English with Hawaiian, Portuguese, Japanese, Filipino, Chinese, and Korean influences. Today, it's the heart of local culture - from casual "talk story" sessions to local music and comedy.
-                </p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                    <div class="bg-white dark:bg-slate-700 p-4 rounded-lg shadow border border-transparent dark:border-slate-600">
-                        <h3 class="font-bold text-purple-600 dark:text-purple-400 mb-2"><iconify-icon icon="lucide:check-circle"></iconify-icon> Correct Terms:</h3>
-                        <ul class="text-gray-700 dark:text-slate-300 space-y-1">
-                            <li>• Hawaiian Pidgin</li>
-                            <li>• Hawaiian slang</li>
-                            <li>• Hawaii Creole English</li>
-                        </ul>
+    <!-- Quiz + games -->
+    <section class="hp-wrap hp-section">
+        <div class="hp-head">
+            <h2>Learn Through Play</h2>
+            <p>Master Hawaiian Pidgin with fun word games!</p>
+        </div>
+        <div class="hp-play">
+            <div class="hp-quiz">
+                <h3 class="font-display">How Local You Stay?</h3>
+                <p>Test your knowledge of Hawaiian Pidgin and local culture. Are you one real kamaʻāina or just one mainland haole?</p>
+                <a href="how-local-you-stay.html" class="hp-btn">Start the Quiz</a>
+            </div>
+            <div class="hp-games">
+                <a href="pidgin-wordle.html" class="hp-game"><iconify-icon icon="lucide:grid-3x3"></iconify-icon><h3>Wordle</h3><p>Daily puzzle</p></a>
+                <a href="pidgin-ear-trainer.html" class="hp-game"><iconify-icon icon="lucide:headphones"></iconify-icon><h3>Ear Trainer</h3><p>Listen &amp; guess</p></a>
+                <a href="pidgin-hangman.html" class="hp-game"><iconify-icon icon="lucide:type"></iconify-icon><h3>Hangman</h3><p>Classic game</p></a>
+                <a href="pidgin-crossword.html" class="hp-game"><iconify-icon icon="lucide:puzzle"></iconify-icon><h3>Crossword</h3><p>Word puzzles</p></a>
+            </div>
+        </div>
+        <div class="hp-actions"><a href="games.html" class="hp-btn hp-btn-quiet">View All Games</a></div>
+    </section>
+
+    <!-- Lessons + stories -->
+    <section id="learning" class="hp-wrap hp-section">
+        <div class="hp-head">
+            <h2>Pidgin Lessons</h2>
+            <p>30+ lessons from keiki (beginner) to kahu (advanced), with progress tracking.</p>
+        </div>
+        <div class="hp-tabs">
+            <button type="button" class="level-btn hp-tab" data-level="beginner" aria-pressed="true">Beginner</button>
+            <button type="button" class="level-btn hp-tab" data-level="intermediate" aria-pressed="false">Intermediate</button>
+            <button type="button" class="level-btn hp-tab" data-level="advanced" aria-pressed="false">Advanced</button>
+        </div>
+        <div id="lessons-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Lessons will be dynamically loaded here -->
+        </div>
+        <div id="quiz-section" class="hidden mt-12 max-w-3xl mx-auto">
+            <div class="bg-white rounded-lg p-8">
+                <h3 class="text-2xl font-bold mb-6">Quick Quiz</h3>
+                <div id="quiz-content"></div>
+            </div>
+        </div>
+        <div class="hp-actions"><a href="learning-hub.html" class="hp-btn hp-btn-quiet">Open the Learning Hub</a></div>
+
+        <div class="hp-head hp-head-sub">
+            <h2>Story Corner</h2>
+            <p>Listen to island tales in authentic Pidgin</p>
+        </div>
+        <div id="story-corner" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Stories will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- What is Hawaiian Pidgin -->
+    <section class="hp-about">
+        <div class="hp-wrap">
+            <div>
+                <h2>What is Hawaiian Pidgin? (Not "Pigeon"!)</h2>
+                <p><strong>Hawaiian Pidgin</strong> (often misspelled as "Hawaiian Pigeon") is Hawaii's unique creole language, also known as <strong>Hawaiian slang</strong> or Hawaii Creole English. It's not about birds - it's the vibrant local language spoken by over 600,000 people in Hawaii!</p>
+                <p>Born on sugar plantations in the 1800s, Hawaiian Pidgin blends English with Hawaiian, Portuguese, Japanese, Filipino, Chinese, and Korean influences. Today, it's the heart of local culture - from casual "talk story" sessions to local music and comedy.</p>
+                <div class="hp-terms">
+                    <div>
+                        <h3>Correct Terms</h3>
+                        <ul><li>Hawaiian Pidgin</li><li>Hawaiian slang</li><li>Hawaii Creole English</li></ul>
                     </div>
-                    <div class="bg-white dark:bg-slate-700 p-4 rounded-lg shadow border border-transparent dark:border-slate-600">
-                        <h3 class="font-bold text-orange-600 dark:text-orange-400 mb-2"><iconify-icon icon="lucide:x-circle"></iconify-icon> Common Mistakes:</h3>
-                        <ul class="text-gray-700 dark:text-slate-300 space-y-1">
-                            <li>• Hawaiian Pigeon (it's not a bird!)</li>
-                            <li>• Broken English (it's a real language)</li>
-                            <li>• Bad English (it has its own grammar)</li>
-                        </ul>
+                    <div>
+                        <h3>Common Mistakes</h3>
+                        <ul><li>Hawaiian Pigeon (it's not a bird!)</li><li>Broken English (it's a real language)</li><li>Bad English (it has its own grammar)</li></ul>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Hawaiian Slang Section - SEO Optimized -->
-    <!-- Dictionary Link Section -->
-    <section class="py-16 px-4 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);">
-
-        <div class="container mx-auto text-center relative z-10">
-            <div class="mb-12">
-                <div class="inline-block bg-white/50 dark:bg-slate-800/60 backdrop-blur-sm rounded-full px-10 py-6 border-2 border-pink-300 dark:border-slate-700 shadow-xl">
-                    <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white drop-shadow-lg text-center whitespace-nowrap">
-                        <iconify-icon icon="lucide:book-open"></iconify-icon> Island Dictionary Paradise
-                    </h2>
-                </div>
-                <p class="text-xl text-gray-700 dark:text-slate-200 mt-6 max-w-4xl mx-auto font-medium drop-shadow-md">
-                    Dive deep into over 600 Hawaiian Pidgin treasures with authentic pronunciations, real-world examples, and rich cultural stories from the islands.
-                </p>
-            </div>
-
-            <!-- Features Preview -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
-                <div class="bg-white/80 dark:bg-slate-800 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border-2 border-orange-200 dark:border-slate-700 hover:shadow-3xl transition-all transform hover:-translate-y-2 relative overflow-hidden">
-                    <div class="text-6xl mb-6"><iconify-icon icon="lucide:search"></iconify-icon></div>
-                    <h3 class="font-bold text-xl mb-3 text-gray-800 dark:text-white">Treasure Hunt Search</h3>
-                    <p class="text-gray-700 dark:text-slate-400 text-lg">Navigate through Pidgin and English like exploring hidden island coves</p>
-                </div>
-                <div class="bg-white/80 dark:bg-slate-800 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border-2 border-blue-200 dark:border-slate-700 hover:shadow-3xl transition-all transform hover:-translate-y-2 relative overflow-hidden">
-                    <div class="text-6xl mb-6"><iconify-icon icon="lucide:volume-2"></iconify-icon></div>
-                    <h3 class="font-bold text-xl mb-3 text-gray-800 dark:text-white">Island Voice Audio</h3>
-                    <p class="text-gray-700 dark:text-slate-400 text-lg">Hear the authentic sounds of Hawaiian Pidgin spoken by locals</p>
-                </div>
-                <div class="bg-white/80 dark:bg-slate-800 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border-2 border-pink-200 dark:border-slate-700 hover:shadow-3xl transition-all transform hover:-translate-y-2 relative overflow-hidden">
-                    <div class="text-6xl mb-6"><iconify-icon icon="lucide:flower-2"></iconify-icon></div>
-                    <h3 class="font-bold text-xl mb-3 text-gray-800 dark:text-white">Cultural Stories</h3>
-                    <p class="text-gray-700 dark:text-slate-400 text-lg">Discover the rich heritage and traditional roots behind each expression</p>
-                </div>
-            </div>
-
-            <!-- Call to Action -->
-            <a href="dictionary.html" class="inline-block bg-gradient-to-r from-purple-600 via-pink-600 to-orange-600 text-white text-lg sm:text-xl md:text-2xl font-bold px-8 sm:px-10 md:px-12 py-4 md:py-5 rounded-3xl hover:scale-105 transition-transform shadow-2xl relative overflow-hidden">
-                <span class="relative z-10 whitespace-nowrap"><iconify-icon icon="lucide:rocket"></iconify-icon> Explore Dictionary Paradise</span>
-                <div class="absolute inset-0 bg-gradient-to-r from-orange-600 via-pink-600 to-purple-600 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
-            </a>
-        </div>
-    </section>
-
-    <!-- Learning Hub Section -->
-    <section id="learning" class="py-16 px-4 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);">
-
-
-        <div class="container mx-auto relative z-10">
-            <div class="text-center mb-8">
-                <div class="inline-block bg-white/30 dark:bg-slate-800/60 backdrop-blur-sm rounded-full px-8 py-4 border-2 border-orange-300 dark:border-slate-700 shadow-lg">
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 dark:text-white drop-shadow-lg whitespace-nowrap">
-                        <iconify-icon icon="lucide:waves"></iconify-icon> Learning Paradise
-                    </h2>
-                </div>
-                <p class="text-center text-gray-700 dark:text-slate-200 text-xl mt-4 font-medium drop-shadow-md">Dive into Hawaiian Pidgin with our tropical learning experience</p>
-            </div>
-
-            <!-- Level Tabs -->
-            <div class="flex justify-center mb-8 px-2">
-                <div class="bg-white/80 dark:bg-slate-800 backdrop-blur-sm rounded-2xl shadow-2xl p-1 sm:p-2 border-2 border-orange-300 dark:border-slate-700 inline-flex gap-1">
-                    <button class="level-btn px-2 sm:px-8 py-2 sm:py-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold shadow-lg transform hover:scale-105 transition-all text-xs sm:text-base whitespace-nowrap" data-level="beginner">
-                        <iconify-icon icon="lucide:leaf"></iconify-icon> Beginner
-                    </button>
-                    <button class="level-btn px-2 sm:px-8 py-2 sm:py-3 rounded-xl hover:bg-gradient-to-r hover:from-orange-400 hover:to-orange-500 hover:text-white dark:text-slate-300 font-semibold transition-all text-xs sm:text-base whitespace-nowrap" data-level="intermediate">
-                        <iconify-icon icon="lucide:leaf"></iconify-icon> Intermediate
-                    </button>
-                    <button class="level-btn px-2 sm:px-8 py-2 sm:py-3 rounded-xl hover:bg-gradient-to-r hover:from-red-500 hover:to-pink-500 hover:text-white dark:text-slate-300 font-semibold transition-all text-xs sm:text-base whitespace-nowrap" data-level="advanced">
-                        <iconify-icon icon="lucide:flower-2"></iconify-icon> Advanced
-                    </button>
-                </div>
-            </div>
-
-            <!-- Lessons Grid -->
-            <div id="lessons-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                <!-- Lessons will be dynamically loaded here -->
-            </div>
-
-            <!-- Quiz Section -->
-            <div id="quiz-section" class="hidden mt-12 max-w-3xl mx-auto">
-                <div class="bg-white rounded-lg shadow-lg p-8">
-                    <h3 class="text-2xl font-bold mb-6">Quick Quiz</h3>
-                    <div id="quiz-content"></div>
-                </div>
-            </div>
-
-            <!-- Call to Action for Full Learning Hub -->
-            <div class="mt-12 text-center">
-                <div class="bg-white/90 dark:bg-slate-800 backdrop-blur-sm rounded-3xl shadow-2xl p-10 max-w-lg mx-auto border-3 border-orange-400 dark:border-slate-700 relative overflow-hidden">
-
-                    <h3 class="text-3xl font-bold mb-4 text-gray-800 dark:text-white relative z-10"><iconify-icon icon="lucide:waves"></iconify-icon> Ready for Island Adventures?</h3>
-                    <p class="text-gray-700 dark:text-slate-300 mb-6 text-lg relative z-10">Explore our full Learning Paradise with 30+ structured lessons, progress tracking, and achievements in our tropical classroom!</p>
-                    <a href="learning-hub.html" class="inline-block bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white px-10 py-4 rounded-2xl font-bold hover:scale-105 transition-transform shadow-2xl relative z-10 text-lg whitespace-nowrap">
-                        <iconify-icon icon="lucide:rocket"></iconify-icon> Explore Learning Paradise
-                    </a>
-                </div>
-            </div>
-
-            <!-- Pidgin Story Corner -->
-            <div class="mt-16">
-                <div class="text-center mb-12">
-                    <div class="inline-block bg-white/40 dark:bg-slate-800/60 backdrop-blur-sm rounded-full px-10 py-5 border-2 border-pink-300 dark:border-slate-700 shadow-xl">
-                        <h3 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white drop-shadow-lg whitespace-nowrap">
-                            <iconify-icon icon="lucide:palmtree"></iconify-icon> Tropical Story Corner
-                        </h3>
-                    </div>
-                    <p class="text-gray-700 dark:text-slate-200 text-lg mt-4 font-medium drop-shadow-md">Listen to island tales in authentic Pidgin</p>
-                </div>
-                <div id="story-corner" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                    <!-- Stories will be dynamically loaded here -->
-                </div>
+            <div>
+                <h3>Example Translations</h3>
+                <dl class="hp-pairs">
+                    <div><dt>How are you?</dt><dd class="font-display">Howzit?</dd></div>
+                    <div><dt>The food is delicious</dt><dd class="font-display">Da grindz stay ono</dd></div>
+                    <div><dt>I'm finished</dt><dd class="font-display">I stay pau</dd></div>
+                </dl>
+                <p><a href="translator.html" class="hp-btn">Try AI Translator</a></p>
             </div>
         </div>
     </section>
 
+    <!-- Cheat sheet -->
+    <section class="hp-wrap hp-section hp-cheat">
+        <div>
+            <h2>Hawaiian Pidgin Cheat Sheet</h2>
+            <p>75+ essential phrases, grammar rules and example conversations on one page. Free to print or save to your phone.</p>
+        </div>
+        <a href="cheat-sheet.html" class="hp-btn">View Cheat Sheet</a>
+    </section>
 
     <!-- Voice Settings Modal -->
     <div id="voice-settings-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">

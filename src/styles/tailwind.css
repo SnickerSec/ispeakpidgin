@@ -1,6 +1,29 @@
 @import "tailwindcss" source(none);
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ChokePidgin palette. Pages and generators keep using stock Tailwind colour names;
+   the names are re-pointed here so ~2,400 pages share one palette:
+     slate/gray                     -> lagoon-tinted neutrals (light end is warm paper)
+     blue/indigo/sky/cyan/teal      -> lagoon (links, secondary actions)
+     purple/violet/fuchsia/pink     -> hibiscus (headwords, highlights)
+     amber/yellow                   -> lilikoi (primary actions; stock except 300-500)
+   green, orange and red stay stock: they mean success, warning and error. */
+@theme {
+  --color-slate-50: #f7f3e8; --color-slate-100: #efeadb; --color-slate-200: #dcdfd3; --color-slate-300: #b9c9c4; --color-slate-400: #90a9a6; --color-slate-500: #688582; --color-slate-600: #3d5f5e; --color-slate-700: #1f4a4d; --color-slate-800: #12393e; --color-slate-900: #0b2b31; --color-slate-950: #061e23;
+  --color-gray-50: #f7f3e8; --color-gray-100: #efeadb; --color-gray-200: #dcdfd3; --color-gray-300: #b9c9c4; --color-gray-400: #90a9a6; --color-gray-500: #688582; --color-gray-600: #3d5f5e; --color-gray-700: #1f4a4d; --color-gray-800: #12393e; --color-gray-900: #0b2b31; --color-gray-950: #061e23;
+  --color-blue-50: #ebf9fa; --color-blue-100: #d2f1f4; --color-blue-200: #a9e3ea; --color-blue-300: #7cd5e0; --color-blue-400: #55c3d2; --color-blue-500: #1b8c9f; --color-blue-600: #12768a; --color-blue-700: #0f6070; --color-blue-800: #0f4b58; --color-blue-900: #0e3a45; --color-blue-950: #092a33;
+  --color-indigo-50: #ebf9fa; --color-indigo-100: #d2f1f4; --color-indigo-200: #a9e3ea; --color-indigo-300: #7cd5e0; --color-indigo-400: #55c3d2; --color-indigo-500: #1b8c9f; --color-indigo-600: #12768a; --color-indigo-700: #0f6070; --color-indigo-800: #0f4b58; --color-indigo-900: #0e3a45; --color-indigo-950: #092a33;
+  --color-sky-50: #ebf9fa; --color-sky-100: #d2f1f4; --color-sky-200: #a9e3ea; --color-sky-300: #7cd5e0; --color-sky-400: #55c3d2; --color-sky-500: #1b8c9f; --color-sky-600: #12768a; --color-sky-700: #0f6070; --color-sky-800: #0f4b58; --color-sky-900: #0e3a45; --color-sky-950: #092a33;
+  --color-cyan-50: #ebf9fa; --color-cyan-100: #d2f1f4; --color-cyan-200: #a9e3ea; --color-cyan-300: #7cd5e0; --color-cyan-400: #55c3d2; --color-cyan-500: #1b8c9f; --color-cyan-600: #12768a; --color-cyan-700: #0f6070; --color-cyan-800: #0f4b58; --color-cyan-900: #0e3a45; --color-cyan-950: #092a33;
+  --color-teal-50: #ebf9fa; --color-teal-100: #d2f1f4; --color-teal-200: #a9e3ea; --color-teal-300: #7cd5e0; --color-teal-400: #55c3d2; --color-teal-500: #1b8c9f; --color-teal-600: #12768a; --color-teal-700: #0f6070; --color-teal-800: #0f4b58; --color-teal-900: #0e3a45; --color-teal-950: #092a33;
+  --color-purple-50: #fff0f3; --color-purple-100: #ffe0e6; --color-purple-200: #ffc5d0; --color-purple-300: #ffa6b7; --color-purple-400: #ff879d; --color-purple-500: #dd4a70; --color-purple-600: #c6375f; --color-purple-700: #a62a4e; --color-purple-800: #7d2440; --color-purple-900: #571d31; --color-purple-950: #38121f;
+  --color-violet-50: #fff0f3; --color-violet-100: #ffe0e6; --color-violet-200: #ffc5d0; --color-violet-300: #ffa6b7; --color-violet-400: #ff879d; --color-violet-500: #dd4a70; --color-violet-600: #c6375f; --color-violet-700: #a62a4e; --color-violet-800: #7d2440; --color-violet-900: #571d31; --color-violet-950: #38121f;
+  --color-fuchsia-50: #fff0f3; --color-fuchsia-100: #ffe0e6; --color-fuchsia-200: #ffc5d0; --color-fuchsia-300: #ffa6b7; --color-fuchsia-400: #ff879d; --color-fuchsia-500: #dd4a70; --color-fuchsia-600: #c6375f; --color-fuchsia-700: #a62a4e; --color-fuchsia-800: #7d2440; --color-fuchsia-900: #571d31; --color-fuchsia-950: #38121f;
+  --color-pink-50: #fff0f3; --color-pink-100: #ffe0e6; --color-pink-200: #ffc5d0; --color-pink-300: #ffa6b7; --color-pink-400: #ff879d; --color-pink-500: #dd4a70; --color-pink-600: #c6375f; --color-pink-700: #a62a4e; --color-pink-800: #7d2440; --color-pink-900: #571d31; --color-pink-950: #38121f;
+  --color-amber-300: #ffda7a; --color-amber-400: #ffc53d; --color-amber-500: #f2ad1c;
+  --color-yellow-300: #ffda7a; --color-yellow-400: #ffc53d; --color-yellow-500: #f2ad1c;
+}
+
 /* Content sources for purging unused classes (source(none) disables scanning tools/migrations/reports) */
 @source "../pages/**/*.html";
 @source "../components/**/*.html";

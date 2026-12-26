@@ -413,7 +413,7 @@ function displayResults(entries, append = false) {
              data-word="${escapedId}">
             <div class="flex justify-between items-start mb-1">
                 <div class="flex flex-col">
-                    <a href="${entryPageUrl}" class="text-xl font-bold text-purple-700 dark:text-purple-400 hover:text-purple-900 dark:hover:text-purple-300 transition">${escapedPidgin}</a>
+                    <a href="${entryPageUrl}" class="font-display text-xl text-purple-700 dark:text-purple-400 hover:text-purple-900 dark:hover:text-purple-300 transition">${escapedPidgin}</a>
                     ${entry.source_language === 'hawaiian' ? `<span class="olelo-badge mt-1 self-start" title="From ʻŌlelo Hawaiʻi, the Hawaiian language. Pidgin speakers use it, but it is not a Pidgin word.">ʻŌlelo Hawaiʻi</span>` : ''}
                 </div>
                 <div class="flex gap-2 items-center">

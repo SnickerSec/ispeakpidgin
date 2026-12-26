@@ -37,7 +37,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Paytone+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -149,90 +149,90 @@
         }
 
         .gradient-text {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #12768a;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .card-pink {
-            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            background: #fce7f3;
             border: 2px solid #f9a8d4;
         }
         .dark .card-pink {
-            background: linear-gradient(135deg, #831843 0%, #701a75 100%);
+            background: #831843;
             border-color: #9d174d;
         }
 
         .card-red {
-            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            background: #fee2e2;
             border: 2px solid #fca5a5;
         }
         .dark .card-red {
-            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+            background: #7f1d1d;
             border-color: #b91c1c;
         }
 
         .card-orange {
-            background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+            background: #ffedd5;
             border: 2px solid #fdba74;
         }
         .dark .card-orange {
-            background: linear-gradient(135deg, #7c2d12 0%, #9a3412 100%);
+            background: #7c2d12;
             border-color: #c2410c;
         }
 
         .card-purple {
-            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            background: #f3e8ff;
             border: 2px solid #d8b4fe;
         }
         .dark .card-purple {
-            background: linear-gradient(135deg, #4c1d95 0%, #581c87 100%);
-            border-color: #6d28d9;
+            background: #571d31;
+            border-color: #a62a4e;
         }
 
         .card-green {
-            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            background: #d1fae5;
             border: 2px solid #6ee7b7;
         }
         .dark .card-green {
-            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            background: #064e3b;
             border-color: #047857;
         }
 
         .card-blue {
-            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-            border: 2px solid #93c5fd;
+            background: #dbeafe;
+            border: 2px solid #7cd5e0;
         }
         .dark .card-blue {
-            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            background: #0e3a45;
             border-color: #1d4ed8;
         }
 
         .card-teal {
-            background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+            background: #ccfbf1;
             border: 2px solid #5eead4;
         }
         .dark .card-teal {
-            background: linear-gradient(135deg, #134e4a 0%, #115e59 100%);
+            background: #134e4a;
             border-color: #0f766e;
         }
 
         .card-indigo {
-            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            background: #e0e7ff;
             border: 2px solid #a5b4fc;
         }
         .dark .card-indigo {
-            background: linear-gradient(135deg, #312e81 0%, #3730a3 100%);
-            border-color: #4338ca;
+            background: #0b2b31;
+            border-color: #12393e;
         }
 
         .card-yellow {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            background: #fef3c7;
             border: 2px solid #fcd34d;
         }
         .dark .card-yellow {
-            background: linear-gradient(135deg, #713f12 0%, #854d0e 100%);
+            background: #713f12;
             border-color: #a16207;
         }
 
@@ -242,10 +242,10 @@
          * with no dark: variant. Lighten it so it stays readable on the dark
          * card backgrounds. Scoped to .pickup-card so nothing else is affected.
          */
-        .dark .pickup-card .text-gray-800 { color: #f8fafc; }
-        .dark .pickup-card .text-gray-700 { color: #e2e8f0; }
-        .dark .pickup-card .text-gray-600 { color: #cbd5e1; }
-        .dark .pickup-card .text-purple-500 { color: #c4b5fd; }
+        .dark .pickup-card .text-gray-800 { color: #f7f3e8; }
+        .dark .pickup-card .text-gray-700 { color: #dcdfd3; }
+        .dark .pickup-card .text-gray-600 { color: #b9c9c4; }
+        .dark .pickup-card .text-purple-500 { color: #ffa6b7; }
 
         .shuffle-btn {
             transition: all 0.3s ease;
@@ -280,10 +280,7 @@
     <!-- Header -->
     <header class="py-12 px-4 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 dark:from-pink-900 dark:via-purple-900 dark:to-blue-900 text-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-20">
-            <div class="absolute top-10 left-10 text-6xl emoji-float"><iconify-icon icon="lucide:heart-handshake"></iconify-icon></div>
-            <div class="absolute top-20 right-20 text-5xl emoji-float" style="animation-delay: 0.5s"><iconify-icon icon="lucide:flower-2"></iconify-icon></div>
             <div class="absolute bottom-20 left-20 text-5xl emoji-float" style="animation-delay: 1s">💖</div>
-            <div class="absolute bottom-10 right-10 text-4xl emoji-float" style="animation-delay: 1.5s"><iconify-icon icon="lucide:palmtree"></iconify-icon></div>
         </div>
 
         <div class="container mx-auto max-w-6xl text-center relative z-10">
