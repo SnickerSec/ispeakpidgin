@@ -1337,6 +1337,7 @@ h1, h2, .font-display {
 #wod-english { margin-top: 1.25rem; font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
 #wod-example { margin-top: 0.5rem; font-style: italic; }
 .hp-word-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1rem; font-size: 0.875rem; }
+.dark .hp-word .olelo-badge, .hp-word .olelo-badge { background: transparent; border-color: #08262b; color: #08262b; }
 .hp-word-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
 .hp-word-actions > * { padding: 0.6rem 0.9rem; border-radius: 0.5rem; border: 1.5px solid #08262b; font-size: 0.9375rem; font-weight: 600; }
 .hp-word-actions > *:hover { background: #ffda7a; }
