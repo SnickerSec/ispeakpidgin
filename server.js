@@ -555,7 +555,8 @@ app.use(pageLimiter, (req, res, next) => {
 
     // Clean URL for a page that exists (/dictionary, /word/pau): send it to the real one
     const cleanPath = req.path.replace(/\/+$/, '');
-    if (/^(\/[a-z0-9-]+)+$/i.test(cleanPath) && fs.existsSync(path.join(PUBLIC_DIR, `${cleanPath}.html`))) {
+    const cleanFile = path.resolve(PUBLIC_DIR, `.${cleanPath}.html`);
+    if (/^(\/[a-z0-9-]+)+$/i.test(cleanPath) && cleanFile.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(cleanFile)) {
         return res.redirect(301, `${cleanPath}.html`);
     }
 
