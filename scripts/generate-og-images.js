@@ -95,6 +95,12 @@ const ogImagesToGenerate = [
         subtitle: "The Meaning, Origin, and Universal Usage of Da Kine",
         category: "culture",
         filenames: ["og-da-kine.png", "og-da-kine.webp"]
+    },
+    {
+        title: "Hawaiian Pidgin for Beginners",
+        subtitle: "A First Guide to Speaking Like a Local",
+        category: "general",
+        filenames: ["blog-pidgin-guide.png"]
     }
 ];
 
@@ -118,7 +124,8 @@ async function main() {
                     subtitle: item.subtitle,
                     category: item.category,
                     outputDir: srcOutputDir,
-                    filename
+                    filename,
+                    overwrite: true // or design changes never reach the committed copies
                 });
             }
         }

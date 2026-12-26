@@ -4,8 +4,8 @@
   "description": "Complete Hawaiian Pidgin dictionary with 600+ words, translator, and interactive games.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#2563eb",
+  "background_color": "#08262b",
+  "theme_color": "#08262b",
   "orientation": "portrait",
   "icons": [
     {
