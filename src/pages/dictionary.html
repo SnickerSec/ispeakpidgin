@@ -37,7 +37,7 @@
     <meta name="twitter:image:alt" content="Hawaiian Pidgin Dictionary">
 
     <!-- Mobile Optimization -->
-    <meta name="theme-color" content="#667eea">
+    <meta name="theme-color" content="#08262b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -122,7 +122,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Paytone+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link href="css/tailwind.css" rel="stylesheet">
 
@@ -137,7 +137,7 @@
     <style>
         /* Dictionary-specific styles */
         .dictionary-search-container {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #12768a;
         }
 
         .dictionary-entry-card {
@@ -147,12 +147,12 @@
 
         .dictionary-entry-card:hover {
             transform: translateY(-2px);
-            border-left-color: #667eea;
+            border-left-color: #12768a;
             box-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
 
         .category-filter.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #12768a;
             color: white;
         }
 
@@ -162,9 +162,9 @@
         }
 
         .dark .alphabet-browser button {
-            background-color: #1e293b;
-            border-color: #334155;
-            color: #cbd5e1;
+            background-color: #12393e;
+            border-color: #1f4a4d;
+            color: #b9c9c4;
         }
 
         .alphabet-browser button:hover:not(.active):not(.no-hover) {
@@ -176,15 +176,15 @@
 
         .dark .alphabet-browser button:hover:not(.active):not(.no-hover) {
             background: #fbbf24;
-            color: #0f172a;
+            color: #0b2b31;
             border-color: #f59e0b;
         }
 
         .alphabet-browser button.active {
-            background: #667eea !important;
+            background: #12768a !important;
             color: white;
             transform: scale(1.1);
-            border-color: #4c51bf;
+            border-color: #0f6070;
         }
 
         .alphabet-browser button.no-hover {
@@ -210,7 +210,7 @@
         }
 
         .search-stats {
-            background: rgba(15, 23, 42, 0.9);
+            background: rgba(11, 43, 49, 0.9);
             backdrop-filter: blur(10px);
         }
     </style>
@@ -242,9 +242,6 @@
     <div class="dictionary-search-container py-6 md:py-16 px-4 relative overflow-hidden dark:bg-slate-900">
         <!-- Background decoration -->
         <div class="absolute inset-0 opacity-20">
-            <div class="absolute top-10 left-10 text-6xl"><iconify-icon icon="lucide:book-open"></iconify-icon></div>
-            <div class="absolute top-20 right-20 text-4xl"><iconify-icon icon="lucide:flower-2"></iconify-icon></div>
-            <div class="absolute bottom-20 left-20 text-5xl"><iconify-icon icon="lucide:heart"></iconify-icon></div>
             <div class="absolute bottom-10 right-10 text-3xl"><iconify-icon icon="lucide:waves"></iconify-icon></div>
         </div>
 
@@ -263,7 +260,7 @@
                         placeholder="Search for any pidgin word or English meaning..."
                         class="flex-1 p-3 sm:p-4 rounded-xl border-2 border-white/30 dark:border-slate-700 bg-white/90 dark:bg-slate-800 text-gray-800 dark:text-white placeholder-gray-600 dark:placeholder-slate-400 focus:outline-none focus:border-yellow-400 transition text-sm sm:text-base"
                     >
-                    <button id="dictionary-search-btn" class="bg-yellow-700 hover:bg-yellow-800 text-white px-4 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold transition shadow-lg text-sm sm:text-base">
+                    <button id="dictionary-search-btn" class="bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold transition shadow-lg text-sm sm:text-base">
                         <iconify-icon icon="lucide:search"></iconify-icon> Search
                     </button>
                 </div>

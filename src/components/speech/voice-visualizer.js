@@ -38,7 +38,7 @@ class VoiceVisualizer {
                     transform-origin: bottom;
                 }
                 .v-bar.theme-user { background: linear-gradient(to t, #ef4444, #f87171); }
-                .v-bar.theme-ai { background: linear-gradient(to t, #8b5cf6, #a78bfa); }
+                .v-bar.theme-ai { background: linear-gradient(to t, #dd4a70, #ff879d); }
             `;
             document.head.appendChild(style);
         }

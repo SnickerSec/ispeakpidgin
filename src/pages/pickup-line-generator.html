@@ -32,7 +32,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Paytone+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Structured Data - WebApplication Schema -->
     <script type="application/ld+json">
@@ -137,9 +137,9 @@
         }
 
         .generator-card {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.85) 100%);
-            border: 3px solid rgba(236, 72, 153, 0.45);
-            box-shadow: 0 10px 40px rgba(236, 72, 153, 0.18);
+            background: linear-gradient(135deg, rgba(18, 57, 62, 0.85) 0%, rgba(11, 43, 49, 0.85) 100%);
+            border: 3px solid rgba(221, 74, 112, 0.45);
+            box-shadow: 0 10px 40px rgba(221, 74, 112, 0.18);
         }
 
         .result-card {
@@ -163,13 +163,13 @@
         }
 
         .generate-btn {
-            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            background: #c6375f;
             transition: all 0.3s ease;
         }
 
         .generate-btn:hover:not(:disabled) {
             transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4);
+            box-shadow: 0 10px 30px rgba(221, 74, 112, 0.4);
         }
 
         .generate-btn:disabled {
@@ -188,13 +188,13 @@
         }
 
         .context-btn.active {
-            border-color: #ec4899;
-            background: linear-gradient(135deg, rgba(236, 72, 153, 0.3) 0%, rgba(139, 92, 246, 0.22) 100%);
+            border-color: #dd4a70;
+            background: linear-gradient(135deg, rgba(221, 74, 112, 0.3) 0%, rgba(221, 74, 112, 0.22) 100%);
         }
 
         .spinner {
-            border: 3px solid rgba(148, 163, 184, 0.25);
-            border-top: 3px solid #ec4899;
+            border: 3px solid rgba(144, 169, 166, 0.25);
+            border-top: 3px solid #dd4a70;
             border-radius: 50%;
             width: 40px;
             height: 40px;
@@ -233,12 +233,12 @@
         }
 
         .badge-ai {
-            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            background: #dd4a70;
             color: white;
         }
 
         .badge-random {
-            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            background: #10b981;
             color: white;
         }
     </style>
@@ -250,12 +250,6 @@
 
     <!-- Header -->
     <header class="py-12 px-4 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 text-white relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20">
-            <div class="absolute top-10 left-10 text-6xl emoji-float"><iconify-icon icon="lucide:sparkles"></iconify-icon></div>
-            <div class="absolute top-20 right-20 text-5xl emoji-float" style="animation-delay: 0.5s"><iconify-icon icon="lucide:heart-handshake"></iconify-icon></div>
-            <div class="absolute bottom-20 left-20 text-5xl emoji-float" style="animation-delay: 1s"><iconify-icon icon="lucide:flower-2"></iconify-icon></div>
-            <div class="absolute bottom-10 right-10 text-4xl emoji-float" style="animation-delay: 1.5s"><iconify-icon icon="lucide:bot"></iconify-icon></div>
-        </div>
 
         <div class="container mx-auto max-w-6xl text-center relative z-10">
             <h1 class="text-2xl md:text-5xl font-bold mb-4 whitespace-nowrap">

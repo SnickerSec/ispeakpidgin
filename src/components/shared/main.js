@@ -643,65 +643,12 @@ function initLearningHub() {
         btn.addEventListener('click', () => {
             currentLevel = btn.dataset.level;
 
-            // First reset ALL buttons to inactive state - completely clear className
-            levelBtns.forEach(b => {
-                // Start fresh with base classes only
-                b.className = 'level-btn px-4 sm:px-8 py-3 rounded-xl font-semibold transition-all text-sm sm:text-base';
-
-                // Add hover effects based on level
-                const level = b.dataset.level;
-                if (level === 'beginner') {
-                    b.className += ' hover:bg-gradient-to-r hover:from-green-400 hover:to-emerald-500 hover:text-white';
-                } else if (level === 'intermediate') {
-                    b.className += ' hover:bg-gradient-to-r hover:from-orange-400 hover:to-orange-500 hover:text-white';
-                } else if (level === 'advanced') {
-                    b.className += ' hover:bg-gradient-to-r hover:from-red-500 hover:to-pink-500 hover:text-white';
-                }
-            });
-
-            // Set active button styles for clicked button
-            const level = btn.dataset.level;
-            btn.className = 'level-btn px-4 sm:px-8 py-3 rounded-xl text-white font-bold shadow-lg transform hover:scale-105 transition-all text-sm sm:text-base';
-
-            // Add the appropriate gradient background for active state
-            if (level === 'beginner') {
-                btn.className += ' bg-gradient-to-r from-green-500 to-emerald-600';
-            } else if (level === 'intermediate') {
-                btn.className += ' bg-gradient-to-r from-orange-500 to-orange-600';
-            } else if (level === 'advanced') {
-                btn.className += ' bg-gradient-to-r from-red-500 to-pink-600';
-            }
+            levelBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
 
             // Load lessons for selected level
             loadLessons(currentLevel);
         });
     });
-
-    // Initialize button states on page load - use setTimeout to ensure DOM is ready
-    setTimeout(() => {
-        levelBtns.forEach(b => {
-            const level = b.dataset.level;
-            if (level === currentLevel) {
-                // Set active state for the current level (beginner by default)
-                if (level === 'beginner') {
-                    b.className = 'level-btn px-4 sm:px-8 py-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold shadow-lg transform hover:scale-105 transition-all text-sm sm:text-base';
-                } else if (level === 'intermediate') {
-                    b.className = 'level-btn px-4 sm:px-8 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold shadow-lg transform hover:scale-105 transition-all text-sm sm:text-base';
-                } else if (level === 'advanced') {
-                    b.className = 'level-btn px-4 sm:px-8 py-3 rounded-xl bg-gradient-to-r from-red-500 to-pink-600 text-white font-bold shadow-lg transform hover:scale-105 transition-all text-sm sm:text-base';
-                }
-            } else {
-                // Set inactive state for other buttons
-                if (level === 'beginner') {
-                    b.className = 'level-btn px-4 sm:px-8 py-3 rounded-xl hover:bg-gradient-to-r hover:from-green-400 hover:to-emerald-500 hover:text-white font-semibold transition-all text-sm sm:text-base';
-                } else if (level === 'intermediate') {
-                    b.className = 'level-btn px-4 sm:px-8 py-3 rounded-xl hover:bg-gradient-to-r hover:from-orange-400 hover:to-orange-500 hover:text-white font-semibold transition-all text-sm sm:text-base';
-                } else if (level === 'advanced') {
-                    b.className = 'level-btn px-4 sm:px-8 py-3 rounded-xl hover:bg-gradient-to-r hover:from-red-500 hover:to-pink-500 hover:text-white font-semibold transition-all text-sm sm:text-base';
-                }
-            }
-        });
-    }, 100); // Small delay to ensure DOM and CSS are ready
 
     // Load initial lessons (only if lessons container exists)
     if (lessonsContainer) {
@@ -735,7 +682,7 @@ function initLearningHub() {
             <div class="text-4xl mb-3">${lesson.icon}</div>
             <h3 class="text-xl font-bold mb-3 text-gray-800 dark:text-white">${lesson.title}</h3>
             <p class="text-gray-600 dark:text-slate-400 mb-4">Learn essential ${lesson.title.toLowerCase()} in Pidgin</p>
-            <button class="bg-green-700 text-white px-4 py-2 rounded-full hover:bg-green-800 transition">
+            <button class="hp-btn hp-btn-quiet">
                 Start Lesson →
             </button>
         `;
@@ -1413,12 +1360,9 @@ async function initStoryCorner() {
         const preview = story.pidginText ? story.pidginText.substring(0, 100) + '...' : 'Click to read this Hawaiian Pidgin story...';
 
         storyCard.innerHTML = `
-            <div class="mb-4">
-                <span class="text-3xl dark:text-orange-400"><iconify-icon icon="lucide:book-open"></iconify-icon></span>
-            </div>
             <h4 class="text-xl font-bold text-gray-800 dark:text-white mb-2">${escapeHtml(story.title)}</h4>
             <p class="text-gray-600 dark:text-slate-400 italic line-clamp-3">${escapeHtml(preview)}</p>
-            <button class="mt-4 text-green-600 dark:text-green-400 font-semibold hover:text-green-700 transition">
+            <button class="mt-4 text-blue-300 font-semibold">
                 Read Story →
             </button>
         `;
@@ -1433,10 +1377,10 @@ async function initStoryCorner() {
 
     // Add refresh button
     const refreshButton = document.createElement('div');
-    refreshButton.className = 'col-span-full text-center mt-6';
+    refreshButton.className = 'col-span-full mt-4';
     refreshButton.innerHTML = `
-        <button id="refresh-stories" class="bg-green-700 text-white px-6 py-3 rounded-full hover:bg-green-800 transition font-semibold shadow-lg">
-            <iconify-icon icon="lucide:dices"></iconify-icon> Show Different Stories
+        <button id="refresh-stories" class="hp-btn hp-btn-quiet">
+            <iconify-icon icon="lucide:shuffle"></iconify-icon> Show Different Stories
         </button>
     `;
     storyCorner.appendChild(refreshButton);

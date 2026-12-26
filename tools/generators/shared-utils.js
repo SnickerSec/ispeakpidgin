@@ -294,7 +294,7 @@ function getCommonHead({ title, metaDescription, keywords, canonicalUrl, ogType 
     <!-- Google Fonts (non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    ${asyncStylesheet('https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600;700;800&display=swap')}
+    ${asyncStylesheet('https://fonts.googleapis.com/css2?family=Pacifico&family=Paytone+One&family=Inter:wght@400;500;600;700;800&display=swap')}
 
     <!-- Iconify -->
     <script defer src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
