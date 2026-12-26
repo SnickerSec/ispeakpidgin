@@ -20,174 +20,115 @@ function escapeHtml(text) {
         .replace(/'/g, '&#039;');
 }
 
+var STORIES_PER_PAGE = 6;
+var AUDIO_BASE = 'https://jfzgzjgdptowfbtljvyp.supabase.co/storage/v1/object/public/audio-assets/';
+
+function storyExcerpt(text) {
+    text = String(text || '');
+    return text.length <= 180 ? text : text.slice(0, 180).replace(/\s+\S*$/, '') + '…';
+}
+
+function renderStoryCard(story, index) {
+    var url = '/story/' + createSlug(story.title) + '.html';
+    var tags = story.tags.slice(0, 3).map(function(tag) {
+        return '<span>' + escapeHtml(String(tag).replace(/_/g, ' ')) + '</span>';
+    }).join('');
+    // Every card stays in the page (later ones hidden) so all stories keep their links
+    return '<li class="story-card"' + (index >= STORIES_PER_PAGE ? ' hidden' : '') + '>' +
+        '<h2><a href="' + url + '">' + escapeHtml(story.title) + '</a></h2>' +
+        '<p class="story-meta"><strong class="difficulty-' + escapeHtml(story.difficulty) + '">' + escapeHtml(story.difficulty) + '</strong>' + tags + '</p>' +
+        '<p class="story-excerpt">' + escapeHtml(storyExcerpt(story.pidginText)) + '</p>' +
+        '<div class="story-actions">' +
+            '<a class="story-read" href="' + url + '" aria-label="Read ' + escapeHtml(story.title) + '">Read story</a>' +
+            (story.audioExample ? '<button type="button" class="play-story-btn" data-audio="' + escapeHtml(story.audioExample) + '" data-title="' + escapeHtml(story.title) + '"></button>' : '') +
+        '</div>' +
+    '</li>';
+}
+
 function displayStories(filter) {
     filter = filter || 'all';
     var container = document.getElementById('stories-container');
     var noResults = document.getElementById('no-results');
+    var isLevel = filter === 'beginner' || filter === 'intermediate' || filter === 'advanced';
 
-    if (!container || !storiesData.stories || storiesData.stories.length === 0) {
-        return;
-    }
-
-    var filteredStories = storiesData.stories;
-
-    if (filter !== 'all') {
-        filteredStories = storiesData.stories.filter(function(story) {
-            if (filter === 'beginner' || filter === 'intermediate' || filter === 'advanced') {
-                return story.difficulty === filter;
-            } else {
-                return story.tags && story.tags.includes(filter);
-            }
-        });
-    }
-
-    if (filteredStories.length === 0) {
-        container.innerHTML = '';
-        noResults.classList.remove('hidden');
-        return;
-    } else {
-        noResults.classList.add('hidden');
-    }
-
-    container.innerHTML = filteredStories.map(function(story) {
-        var slug = createSlug(story.title);
-        var escapedTitle = escapeHtml(story.title);
-        var escapedDifficulty = escapeHtml(story.difficulty);
-        var escapedId = escapeHtml(String(story.id));
-        var escapedPidgin = escapeHtml(story.pidginText);
-        var escapedEnglish = escapeHtml(story.englishTranslation);
-        var escapedNotes = escapeHtml(story.culturalNotes);
-        var escapedAudio = story.audioExample ? escapeHtml(story.audioExample) : null;
-
-        return '<div class="story-card bg-white rounded-2xl shadow-xl overflow-hidden" data-story-id="' + escapedId + '">' +
-            '<div class="p-6 md:p-8">' +
-                '<div class="flex justify-between items-start mb-4">' +
-                    '<h2 class="text-2xl md:text-3xl font-bold text-gray-800 flex-1">' +
-                        '<a href="/story/' + slug + '.html" class="hover:text-purple-600 transition">' + escapedTitle + '</a>' +
-                    '</h2>' +
-                    '<span class="difficulty-badge difficulty-' + escapedDifficulty + ' ml-4">' + escapedDifficulty + '</span>' +
-                '</div>' +
-                '<div class="flex flex-wrap gap-2 mb-4">' +
-                    story.tags.map(function(tag) {
-                        return '<span class="text-xs px-3 py-1 bg-purple-100 text-purple-700 rounded-full">' + escapeHtml(tag) + '</span>';
-                    }).join('') +
-                '</div>' +
-                '<div class="story-content-wrapper">' +
-                    '<div class="story-content collapsed mb-4" id="content-' + escapedId + '">' +
-                        '<div class="mb-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl relative group">' +
-                            '<div class="flex justify-between items-start mb-2">' +
-                                '<h3 class="text-lg font-bold text-purple-700"><iconify-icon icon="lucide:book-open"></iconify-icon> Pidgin Story</h3>' +
-                                (story.audioExample ? 
-                                    '<button class="play-story-btn p-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition shadow-md flex items-center justify-center" data-audio="' + escapeHtml(story.audioExample) + '" title="Listen to story">' +
-                                        '<iconify-icon icon="lucide:play"></iconify-icon></button>' : '') +
-                            '</div>' +
-                            '<p class="text-gray-800 text-base leading-relaxed">' + escapedPidgin + '</p>' +
-                        '</div>' +
-                        '<div class="mb-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl">' +
-                            '<h3 class="text-lg font-bold text-green-700 mb-2"><iconify-icon icon="lucide:sticky-note"></iconify-icon> English Translation</h3>' +
-                            '<p class="text-gray-700 text-base leading-relaxed">' + escapedEnglish + '</p>' +
-                        '</div>' +
-                        '<div class="mb-6 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl">' +
-                            '<h3 class="text-lg font-bold text-orange-700 mb-2"><iconify-icon icon="lucide:flower-2"></iconify-icon> Cultural Context</h3>' +
-                            '<p class="text-gray-700 text-base leading-relaxed">' + escapedNotes + '</p>' +
-                        '</div>' +
-                        '<div class="mb-4">' +
-                            '<h3 class="text-lg font-bold text-gray-800 mb-3"><iconify-icon icon="lucide:book-open"></iconify-icon> Key Vocabulary</h3>' +
-                            '<div class="flex flex-wrap gap-2">' +
-                                story.vocabulary.map(function(word) {
-                                    return '<div class="vocab-item"><strong class="text-purple-700">' + escapeHtml(word.pidgin) + '</strong>' +
-                                        '<span class="text-gray-600"> (' + escapeHtml(word.pronunciation) + ')</span>' +
-                                        '<span class="text-gray-800"> - ' + escapeHtml(word.english) + '</span></div>';
-                                }).join('') +
-                            '</div>' +
-                        '</div>' +
-                        (escapedAudio ? '<div class="p-4 bg-gradient-to-r from-pink-50 to-red-50 rounded-xl">' +
-                            '<h3 class="text-lg font-bold text-red-700 mb-2"><iconify-icon icon="lucide:volume-2"></iconify-icon> Listen & Learn</h3>' +
-                            '<p class="text-gray-800 text-base italic">"' + escapedAudio + '"</p>' +
-                        '</div>' : '') +
-                    '</div>' +
-                    '<div class="flex gap-3 mt-4">' +
-                        '<a href="/story/' + slug + '.html" class="flex-1 text-center px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl font-semibold hover:from-purple-700 hover:to-blue-700 transition shadow-lg">' +
-                            '<iconify-icon icon="lucide:book-open"></iconify-icon> Read Full Story</a>' +
-                        '<button class="read-more-btn px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition" data-story-id="' + escapedId + '">' +
-                            '<iconify-icon icon="lucide:chevron-down"></iconify-icon> Preview</button>' +
-                    '</div>' +
-                '</div>' +
-            '</div>' +
-        '</div>';
-    }).join('');
-
-    // Add event listeners for read more buttons
-    document.querySelectorAll('.read-more-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            var storyId = this.getAttribute('data-story-id');
-            var content = document.getElementById('content-' + storyId);
-
-            if (content.classList.contains('collapsed')) {
-                content.classList.remove('collapsed');
-                content.classList.add('expanded');
-                this.textContent = '📕 Show Less';
-            } else {
-                content.classList.remove('expanded');
-                content.classList.add('collapsed');
-                this.innerHTML = '<iconify-icon icon="lucide:chevron-down"></iconify-icon> Preview';
-                document.querySelector('[data-story-id="' + storyId + '"]').scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
+    var stories = (storiesData.stories || []).filter(function(story) {
+        if (filter === 'all') return true;
+        return isLevel ? story.difficulty === filter : (story.tags || []).includes(filter);
     });
 
-    // Add event listeners for play story buttons
-    document.querySelectorAll('.play-story-btn').forEach(function(btn) {
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            var audioFile = this.getAttribute('data-audio');
-            if (!audioFile) return;
+    stopStory();
+    noResults.classList.toggle('hidden', stories.length > 0);
+    container.innerHTML = stories.map(renderStoryCard).join('');
+    container.querySelectorAll('.play-story-btn').forEach(function(btn) {
+        setPlayButton(btn, 'idle');
+        btn.addEventListener('click', function() { toggleStory(btn); });
+    });
+    updateShowMore();
+}
 
-            var icon = this.querySelector('iconify-icon') || this.querySelector('i');
-            var isPlaying = icon && icon.getAttribute('icon') === 'lucide:pause';
-            
-            // Stop any currently playing speech
-            if (window.elevenLabsSpeech) {
-                window.elevenLabsSpeech.stop();
-            }
+function updateShowMore() {
+    var hiddenCount = document.querySelectorAll('#stories-container .story-card[hidden]').length;
+    var btn = document.getElementById('show-more-stories');
+    btn.classList.toggle('hidden', hiddenCount === 0);
+    btn.textContent = 'Show ' + Math.min(hiddenCount, STORIES_PER_PAGE) + ' more ' + (hiddenCount === 1 ? 'story' : 'stories');
+}
 
-            if (isPlaying) {
-                if (icon) icon.setAttribute('icon', 'lucide:play');
-                return;
-            }
+function showMoreStories() {
+    var next = Array.from(document.querySelectorAll('#stories-container .story-card[hidden]')).slice(0, STORIES_PER_PAGE);
+    next.forEach(function(card) { card.hidden = false; });
+    updateShowMore();
+    if (next[0]) next[0].querySelector('a').focus({ preventScroll: true });
+}
 
-            // Reset all other icons
-            document.querySelectorAll('.play-story-btn iconify-icon, .play-story-btn i').forEach(function(i) {
-                i.setAttribute('icon', 'lucide:play');
-            });
+// One recording at a time, streamed straight from storage
+var storyAudio = null;
+var storyAudioBtn = null;
 
-            // Set this one to pause
-            if (icon) icon.setAttribute('icon', 'lucide:pause');
+function setPlayButton(btn, state) {
+    var look = {
+        idle: ['lucide:play', 'Listen'],
+        loading: ['lucide:loader-2', 'Loading'],
+        playing: ['lucide:square', 'Stop'],
+        error: ['lucide:rotate-cw', 'Try again']
+    }[state];
+    btn.innerHTML = '<iconify-icon icon="' + look[0] + '"></iconify-icon> ' + look[1];
+    btn.setAttribute('aria-label', look[1] + ': ' + btn.dataset.title);
+}
 
-            var audioUrl = 'https://jfzgzjgdptowfbtljvyp.supabase.co/storage/v1/object/public/audio-assets/' + audioFile;
-            
-            if (window.elevenLabsSpeech) {
-                window.elevenLabsSpeech.speak(audioUrl, {
-                    onEnd: function() {
-                        if (icon) icon.setAttribute('icon', 'lucide:play');
-                    },
-                    onError: function() {
-                        if (icon) icon.setAttribute('icon', 'lucide:play');
-                    }
-                });
-            }
-        });
+function stopStory(state) {
+    if (!storyAudio) return;
+    storyAudio.pause();
+    setPlayButton(storyAudioBtn, state || 'idle');
+    storyAudio = null;
+    storyAudioBtn = null;
+}
+
+function toggleStory(btn) {
+    var wasThisOne = storyAudioBtn === btn;
+    stopStory();
+    if (wasThisOne) return;
+
+    var audio = new Audio(AUDIO_BASE + encodeURIComponent(btn.dataset.audio));
+    storyAudio = audio;
+    storyAudioBtn = btn;
+    setPlayButton(btn, 'loading');
+    audio.addEventListener('playing', function() { if (storyAudio === audio) setPlayButton(btn, 'playing'); });
+    audio.addEventListener('ended', function() { if (storyAudio === audio) stopStory(); });
+    audio.play().catch(function(error) {
+        if (storyAudio !== audio) return; // stopped before it started
+        console.error('Story audio failed:', error);
+        stopStory('error');
     });
 }
+
+document.getElementById('show-more-stories').addEventListener('click', showMoreStories);
 
 // Filter functionality
 document.querySelectorAll('.filter-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
-        document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
         displayStories(this.getAttribute('data-filter'));
     });
 });
@@ -201,13 +142,13 @@ async function initStories() {
             throw new Error('Supabase API loader not available');
         }
     } catch (error) {
-        console.warn('API load failed, using local data:', error.message);
-        if (typeof pidginStories !== 'undefined') {
-            storiesData = {
-                stories: pidginStories.stories || pidginStories,
-                metadata: pidginStories.metadata
-            };
-        }
+        console.error('Stories failed to load:', error);
+    }
+    if (!storiesData.stories || storiesData.stories.length === 0) {
+        document.getElementById('stories-container').innerHTML =
+            '<li class="stories-error"><p>The stories could not load. Check your connection and try again.</p>' +
+            '<button type="button" class="hp-btn" onclick="location.reload()">Try again</button></li>';
+        return;
     }
     displayStories();
 }
