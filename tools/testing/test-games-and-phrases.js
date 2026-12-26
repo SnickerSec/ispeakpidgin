@@ -14,6 +14,7 @@ const path = require('path');
 const gamesRoutes = require('../../routes/games');
 const contentRoutes = require('../../routes/content');
 const dictionaryRoutes = require('../../routes/dictionary');
+const { isFamilyFriendly } = require('../../services/family-friendly');
 const { speakPhrase } = require('../../src/components/phrases/phrases-page');
 
 function requestJson(server, reqPath) {
@@ -282,6 +283,41 @@ async function main() {
         assert.strictEqual(p2000.headers['x-cache'], 'HIT', 'Second call should hit warm phrasesCache');
         assert.strictEqual(p2000.body.phrases.length, 1154, 'limit=2000 must return all 1,154 rows without being poisoned by prior limit=500 call');
         console.log('   ✅ /api/phrases returned 500 on limit=500 (total=1154) and 1,154 on limit=2000 (X-Cache: HIT)');
+
+        // 3b. Vulgar entries stay in the full list but are never featured on the homepage
+        console.log('3b. Verifying vulgar entries are never featured...');
+        for (const row of [
+            { pidgin: 'Watch your boto', english: 'penis (vulgar)', context: 'Vulgar term', tags: ['slang', 'portuguese'] },
+            { pidgin: 'Ouch, my alas!', english: 'testicles', tags: ['slang'] },
+            { pidgin: 'Fakawat brah?', english: 'for what reason' },
+            { pidgin: 'oof', english: ['sex', 'intercourse'] },
+            { pidgin: 'onefaka', english: ['someone', 'a guy'] }
+        ]) assert.strictEqual(isFamilyFriendly(row), false, `"${row.pidgin}" must not be featured`);
+        for (const row of [
+            { pidgin: 'Ass why', english: 'That is why', context: 'Explaining a reason' },
+            { pidgin: 'Kill dat B-52!', english: 'large cockroach' },
+            { pidgin: 'māhū', english: ['third gender', 'transgender', 'homosexual male'] },
+            { pidgin: 'rubbah slippahs', english: ['flip flops'], examples: ['Wea my flip flops?'] },
+            { pidgin: 'howzit' }
+        ]) assert.strictEqual(isFamilyFriendly(row), true, `"${row.pidgin}" is fine to feature`);
+
+        phrases[0].english = 'penis (vulgar)';
+        const featured = await requestJson(server, '/api/phrases?limit=2000&featured=true');
+        const everything = await requestJson(server, '/api/phrases?limit=2000');
+        assert.strictEqual(featured.body.pagination.total, 1153, 'featured=true must drop the vulgar row');
+        assert.strictEqual(everything.body.pagination.total, 1154, 'the full list must still include it');
+        const loader = fs.readFileSync(path.join(__dirname, '../../src/components/shared/phrases-loader.js'), 'utf8');
+        assert.match(loader, /\/api\/phrases\?[^'"]*featured=true/, 'the homepage loader must ask for featured phrases');
+
+        dictionaryEntries.unshift({ pidgin: 'boto', english: ['penis (vulgar)'] });
+        dictionaryEntries.push({ pidgin: 'punani', english: ['vagina (vulgar)'] });
+        dictionaryCache.data = { entries: dictionaryEntries };
+        const daily = await requestJson(server, '/api/dictionary/daily');
+        assert.strictEqual(daily.body.word.pidgin, 'Mauka', 'Word of the Day must skip vulgar entries');
+        dictionaryEntries.shift();
+        dictionaryEntries.pop();
+        dictionaryCache.data = null;
+        console.log('   ✅ Vulgar entries stay out of the homepage phrase and Word of the Day');
 
         // 4. Verify phrases.html loads elevenlabs-speech.js and speakPhrase routes through pidginSpeech.speak
         console.log('4. Verifying /phrases.html ElevenLabs speech wiring...');

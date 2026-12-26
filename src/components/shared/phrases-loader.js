@@ -4,8 +4,8 @@
 // Function to load phrases from API
 async function loadPhrasesFromAPI() {
     try {
-        // Fetch a large batch of phrases for daily phrase rotation
-        const response = await fetch('/api/phrases?limit=500');
+        // Fetch a large batch of phrases for daily phrase rotation; featured=true leaves out vulgar ones
+        const response = await fetch('/api/phrases?limit=500&featured=true');
         if (!response.ok) {
             throw new Error(`API error: ${response.status}`);
         }

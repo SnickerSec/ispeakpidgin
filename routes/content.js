@@ -1,6 +1,7 @@
 const express = require('express');
 const { query, validationResult } = require('express-validator');
 const { fetchAllRows } = require('../services/fetch-all-rows');
+const { isFamilyFriendly } = require('../services/family-friendly');
 
 /**
  * Content Routes (Phrases, Stories, Lessons)
@@ -29,7 +30,7 @@ module.exports = function(supabase, dictionaryLimiter) {
 
     router.get('/phrases', dictionaryLimiter, async (req, res) => {
         try {
-            const { page = 1, limit = 50, category, difficulty } = req.query;
+            const { page = 1, limit = 50, category, difficulty, featured } = req.query;
             const requestedPage = Math.max(1, parseInt(page, 10) || 1);
             const requestedLimit = Math.min(Math.max(1, parseInt(limit, 10) || 50), 2000);
             const offset = (requestedPage - 1) * requestedLimit;
@@ -45,6 +46,8 @@ module.exports = function(supabase, dictionaryLimiter) {
             let filtered = phrasesCache.data;
             if (category) filtered = filtered.filter(p => p.category === category);
             if (difficulty) filtered = filtered.filter(p => p.difficulty === difficulty);
+            // For callers that show phrases nobody asked for, e.g. the homepage
+            if (featured === 'true') filtered = filtered.filter(isFamilyFriendly);
 
             const total = filtered.length;
             const sliced = filtered.slice(offset, offset + requestedLimit);

@@ -2,6 +2,7 @@ const express = require('express');
 const { query, param, body, validationResult } = require('express-validator');
 const { searchEntries } = require('../services/dictionary-search');
 const { embedTexts } = require('../services/gemini');
+const { isFamilyFriendly } = require('../services/family-friendly');
 
 // gemini-embedding-001 similarities are compressed: on 2026-10-02 real matches scored
 // 0.64-0.69 (grandma → tūtū, family → ʻohana) and nonsense 0.57-0.62 (xyzzy → gecko).
@@ -221,6 +222,9 @@ module.exports = function(supabase, dictionaryLimiter, dictionaryCache, semantic
                 if (error) throw error;
                 entries = data || [];
             }
+
+            // The homepage features this word, so never pick a vulgar one
+            entries = entries.filter(isFamilyFriendly);
 
             if (entries.length === 0) {
                 return res.status(404).json({ error: 'No dictionary entries found' });
