@@ -248,6 +248,12 @@ function setupFilters() {
             }
         });
     });
+
+    // Links such as /phrases.html?cat=food open on that category
+    var linked = new URLSearchParams(window.location.search).get('cat');
+    tabs.forEach(function(tab) {
+        if (linked && tab.dataset.category === linked) tab.click();
+    });
 }
 
 function speakPhrase(text) {

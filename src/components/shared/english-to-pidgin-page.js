@@ -12,6 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let allEntries = [];
     let currentLetter = 'all';
     let searchTerm = '';
+    const PAGE_SIZE = 60; // rendering all ~1,700 cards made the page 450,000px tall on a phone
+    let shown = PAGE_SIZE;
+    const showMore = document.getElementById('show-more');
+    const resultsCount = document.getElementById('results-count');
 
     // Initialize
     const init = () => {
@@ -19,7 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.supabaseDataLoader && window.supabaseDataLoader.loaded) {
             setup();
         } else {
-            window.addEventListener('pidginDataLoaded', setup);
+            window.addEventListener('pidginDataLoaded', setup, { once: true });
+            window.addEventListener('pidginDataError', () => {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-20">
+                        <p class="text-xl mb-6">The words could not load. Check your connection and try again.</p>
+                        <button type="button" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition" onclick="location.reload()">Try again</button>
+                    </div>`;
+            });
         }
     };
 
@@ -30,8 +41,17 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Listen for search
         searchInput.addEventListener('input', (e) => {
-            searchTerm = e.target.value.toLowerCase();
+            searchTerm = e.target.value.trim().toLowerCase();
+            shown = PAGE_SIZE;
             render();
+        });
+
+        showMore.addEventListener('click', () => {
+            const firstNew = shown;
+            shown += PAGE_SIZE;
+            render();
+            // Keep keyboard users where they were: on the first newly added card
+            grid.children[firstNew]?.querySelector('a')?.focus({ preventScroll: true });
         });
     };
 
@@ -52,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 azNav.querySelectorAll('.letter-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 currentLetter = btn.dataset.letter;
+                shown = PAGE_SIZE;
                 render();
             });
         });
@@ -83,18 +104,31 @@ document.addEventListener('DOMContentLoaded', () => {
             );
         }
 
-        // Sort by English alphabetically
-        filtered.sort((a, b) => a.english.localeCompare(b.english));
+        // Alphabetical, but while searching put exact matches first, then meanings that
+        // start with the term ("eat" before "a great deal")
+        const rank = (item) => {
+            if (!searchTerm) return 0;
+            const english = item.english.toLowerCase();
+            return english === searchTerm ? 0 : english.startsWith(searchTerm) ? 1 : 2;
+        };
+        filtered.sort((a, b) => rank(a) - rank(b) || a.english.localeCompare(b.english));
+
+        showMore.classList.toggle('hidden', filtered.length <= shown);
+        resultsCount.textContent = filtered.length
+            ? `Showing ${Math.min(shown, filtered.length)} of ${filtered.length} translations`
+            : '';
 
         if (filtered.length === 0) {
             grid.innerHTML = '';
             noResults.classList.remove('hidden');
+            document.getElementById('no-results-translate').href =
+                searchTerm ? `/translator.html?q=${encodeURIComponent(searchTerm)}` : '/translator.html';
             return;
         }
 
         noResults.classList.add('hidden');
         
-        grid.innerHTML = filtered.map(item => `
+        grid.innerHTML = filtered.slice(0, shown).map(item => `
             <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-md transition group">
                 <div class="flex justify-between items-start mb-2">
                     <span class="text-xs font-bold text-blue-500 dark:text-blue-400 uppercase tracking-widest">${escapeHtml(item.category || 'general')}</span>

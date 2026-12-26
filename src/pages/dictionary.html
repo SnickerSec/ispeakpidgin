@@ -252,15 +252,17 @@
             </h1>
 
             <!-- Search Bar -->
-            <div class="bg-white/20 dark:bg-slate-800/40 backdrop-blur rounded-2xl p-6 border border-white/10">
+            <div class="bg-white/20 dark:bg-slate-800/40 backdrop-blur rounded-2xl p-4 sm:p-6 border border-white/10">
                 <div class="flex gap-2 sm:gap-3 mb-4">
                     <input
                         type="text"
                         id="dictionary-search"
+                        aria-label="Search the dictionary"
+                        autocomplete="off"
                         placeholder="Search for any pidgin word or English meaning..."
-                        class="flex-1 p-3 sm:p-4 rounded-xl border-2 border-white/30 dark:border-slate-700 bg-white/90 dark:bg-slate-800 text-gray-800 dark:text-white placeholder-gray-600 dark:placeholder-slate-400 focus:outline-none focus:border-yellow-400 transition text-sm sm:text-base"
+                        class="flex-1 min-w-0 p-3 sm:p-4 rounded-xl border-2 border-white/30 dark:border-slate-700 bg-white/90 dark:bg-slate-800 text-gray-800 dark:text-white placeholder-gray-600 dark:placeholder-slate-400 focus:outline-none focus:border-yellow-400 transition text-sm sm:text-base"
                     >
-                    <button id="dictionary-search-btn" class="bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold transition shadow-lg text-sm sm:text-base">
+                    <button id="dictionary-search-btn" class="shrink-0 whitespace-nowrap bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold transition shadow-lg text-sm sm:text-base">
                         <iconify-icon icon="lucide:search"></iconify-icon> Search
                     </button>
                 </div>
@@ -359,7 +361,7 @@
         <!-- Loading State -->
         <div id="loading-state" class="text-center py-12">
             <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 dark:border-purple-400"></div>
-            <p class="mt-4 text-gray-800 dark:text-slate-200 font-medium">Loading dictionary entries...</p>
+            <p id="loading-message" class="mt-4 text-gray-800 dark:text-slate-200 font-medium">Loading dictionary entries...</p>
         </div>
 
         <!-- No Results State -->

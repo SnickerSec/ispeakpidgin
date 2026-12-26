@@ -190,6 +190,9 @@ class PidginCrossword {
                     input.dataset.row = rowIdx;
                     input.dataset.col = colIdx;
                     input.dataset.answer = cell.letter;
+                    input.autocomplete = 'off';
+                    input.setAttribute('autocapitalize', 'characters');
+                    input.setAttribute('aria-label', `${cell.number ? `Number ${cell.number}, ` : ''}row ${rowIdx + 1}, column ${colIdx + 1}`);
 
                     // Load saved answer
                     const savedAnswer = this.userAnswers[`${rowIdx}-${colIdx}`];

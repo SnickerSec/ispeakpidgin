@@ -492,6 +492,8 @@ async function initializeDataLoader() {
         window.dispatchEvent(new Event('pidginDataLoaded'));
     } catch (error) {
         console.error('Failed to auto-load data:', error);
+        // Pages show a retry message instead of spinning forever
+        window.dispatchEvent(new Event('pidginDataError'));
     }
 }
 
