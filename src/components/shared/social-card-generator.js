@@ -1,7 +1,14 @@
 /**
  * Social Card Generator
- * Creates beautiful tropical-themed square images for Instagram/TikTok sharing
+ * Creates square word cards for Instagram/TikTok sharing, matching the link-preview cards
+ * drawn by tools/generators/og-image-generator.js
  */
+const SOCIAL_CARD_COLORS = {
+    default: { bg: '#08262b', wave: '#0f6070', title: '#ffc53d', text: '#f7f3e8' },
+    slang: { bg: '#a62a4e', wave: '#7d2440', title: '#fff0f3', text: '#ffe0e6' },
+    food: { bg: '#ffc53d', wave: '#08262b', title: '#08262b', text: '#08262b' }
+};
+
 class SocialCardGenerator {
     constructor() {
         this.canvas = document.createElement('canvas');
@@ -15,115 +22,83 @@ class SocialCardGenerator {
         const {
             title,
             subtitle,
-            category = 'general',
-            type = 'word'
+            category = 'general'
         } = options;
 
         const ctx = this.ctx;
         const s = this.size;
+        const margin = 90;
+        const maxWidth = s - margin * 2;
+        const colors = SOCIAL_CARD_COLORS[category] || SOCIAL_CARD_COLORS.default;
 
-        // 1. Draw Background Gradient
-        const grad = ctx.createLinearGradient(0, 0, s, s);
-        if (category === 'food') {
-            grad.addColorStop(0, '#f59e0b');
-            grad.addColorStop(1, '#d97706');
-        } else if (category === 'slang') {
-            grad.addColorStop(0, '#8b5cf6');
-            grad.addColorStop(1, '#7c3aed');
-        } else {
-            grad.addColorStop(0, '#0ea5e9');
-            grad.addColorStop(1, '#2563eb');
+        // The canvas draws a fallback font unless the page's webfonts are ready first
+        if (document.fonts) {
+            await Promise.all(['120px "Paytone One"', '60px Pacifico', '600 52px Inter']
+                .map(font => document.fonts.load(font, title).catch(() => null)));
         }
-        ctx.fillStyle = grad;
+
+        // Background and wave
+        ctx.fillStyle = colors.bg;
         ctx.fillRect(0, 0, s, s);
-
-        // 2. Draw Decorative Shapes
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.fillStyle = colors.wave;
         ctx.beginPath();
-        ctx.arc(s * 0.9, s * 0.1, s * 0.3, 0, Math.PI * 2);
+        ctx.moveTo(0, 870);
+        ctx.quadraticCurveTo(s / 8, 820, s / 4, 870);
+        ctx.quadraticCurveTo(s * 3 / 8, 920, s / 2, 870);
+        ctx.quadraticCurveTo(s * 5 / 8, 820, s * 3 / 4, 870);
+        ctx.quadraticCurveTo(s * 7 / 8, 920, s, 870);
+        ctx.lineTo(s, s);
+        ctx.lineTo(0, s);
         ctx.fill();
 
-        ctx.beginPath();
-        ctx.arc(s * 0.1, s * 0.9, s * 0.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 3. Draw Main Card
-        const margin = s * 0.08;
-        const cardWidth = s - (margin * 2);
-        const cardHeight = s * 0.6;
-        const cardY = (s - cardHeight) / 2;
-
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
-        ctx.shadowBlur = 40;
-        ctx.shadowOffsetY = 20;
-        
-        ctx.fillStyle = 'white';
-        this.roundRect(ctx, margin, cardY, cardWidth, cardHeight, 40, true);
-        
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetY = 0;
-
-        // 4. Draw Logo
-        ctx.fillStyle = category === 'food' ? '#d97706' : '#2563eb';
-        ctx.font = 'bold 44px sans-serif';
+        // Title: shrink until it fits in three lines
         ctx.textAlign = 'left';
-        ctx.fillText('🏝️ ChokePidgin.com', margin + 60, cardY + 80);
+        ctx.textBaseline = 'alphabetic';
+        let size = 220;
+        let lines;
+        do {
+            size -= 10;
+            ctx.font = `${size}px "Paytone One", Inter, sans-serif`;
+            lines = this.wrapText(ctx, title, maxWidth);
+        } while (size > 50 && (lines.length > 3 || lines.some(l => ctx.measureText(l).width > maxWidth)));
 
-        // 5. Draw Title (The Word)
-        ctx.fillStyle = '#111827';
-        ctx.font = 'black 120px sans-serif';
-        if (title.length > 12) ctx.font = 'black 80px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(title, s / 2, cardY + 240);
+        const titleLine = size * 1.05;
+        ctx.font = '600 52px Inter, sans-serif';
+        const meaning = this.wrapText(ctx, subtitle || '', maxWidth).slice(0, 4);
+        let y = (850 - lines.length * titleLine - meaning.length * 68 - 30) / 2 + size * 0.85;
 
-        // 6. Draw Subtitle (The Meaning)
-        ctx.fillStyle = '#4b5563';
-        ctx.font = '500 48px sans-serif';
-        const maxWidth = cardWidth - 120;
-        this.wrapText(ctx, subtitle, s / 2, cardY + 340, maxWidth, 60);
+        ctx.fillStyle = colors.title;
+        ctx.font = `${size}px "Paytone One", Inter, sans-serif`;
+        lines.forEach(line => { ctx.fillText(line, margin, y); y += titleLine; });
 
-        // 7. Footer text
-        ctx.fillStyle = 'white';
-        ctx.font = 'bold 36px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Learn Hawaiian Pidgin Slang & Culture', s / 2, s - 80);
+        // Meaning
+        y += 30 - size * 0.25;
+        ctx.fillStyle = colors.text;
+        ctx.font = '600 52px Inter, sans-serif';
+        meaning.forEach(line => { ctx.fillText(line, margin, y); y += 68; });
+
+        // Logo
+        ctx.fillStyle = '#ffc53d';
+        ctx.font = '60px Pacifico, cursive';
+        ctx.fillText('ChokePidgin.com', margin, s - 65);
 
         return this.canvas.toDataURL('image/png');
     }
 
-    roundRect(ctx, x, y, width, height, radius, fill) {
-        ctx.beginPath();
-        ctx.moveTo(x + radius, y);
-        ctx.lineTo(x + width - radius, y);
-        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-        ctx.lineTo(x + width, y + height - radius);
-        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-        ctx.lineTo(x + radius, y + height);
-        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-        ctx.lineTo(x, y + radius);
-        ctx.quadraticCurveTo(x, y, x + radius, y);
-        ctx.closePath();
-        if (fill) ctx.fill();
-    }
-
-    wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-        const words = text.split(' ');
+    wrapText(ctx, text, maxWidth) {
+        const lines = [];
         let line = '';
-        let testY = y;
-
-        for (let n = 0; n < words.length; n++) {
-            const testLine = line + words[n] + ' ';
-            const metrics = ctx.measureText(testLine);
-            const testWidth = metrics.width;
-            if (testWidth > maxWidth && n > 0) {
-                ctx.fillText(line, x, testY);
-                line = words[n] + ' ';
-                testY += lineHeight;
+        for (const word of text.split(/\s+/).filter(Boolean)) {
+            const next = line ? `${line} ${word}` : word;
+            if (line && ctx.measureText(next).width > maxWidth) {
+                lines.push(line);
+                line = word;
             } else {
-                line = testLine;
+                line = next;
             }
         }
-        ctx.fillText(line, x, testY);
+        if (line) lines.push(line);
+        return lines;
     }
 
     download(dataUrl, filename) {
