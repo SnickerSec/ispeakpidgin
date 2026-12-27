@@ -91,6 +91,7 @@ const cases = [
     ['Cousin Kaipo get da kine poke.', 'Cousin Kai-po get da kyne poke.'],
     ['The keiki went with their father.', 'Da keiki went wit dea faddah.'],
     ['Pau already, we going home now.', 'Pow already, we going home now.'],
+    ...['aina', "'aina", '‘aina', 'ʻaina', 'ʻāina'].map(w => [`We gotta malama da ${w} today.`, 'We gotta malama da ʻāina today.']),
     // Not speech: emoji and markdown go, digits stay, mid-sentence ellipses become a comma.
     ['*Ho brah* 🤙🏽 take H-1 for 20 minutes... den exit.', 'Ho brah take H-1 for 20 minutes, den exit.'],
 ];

@@ -797,8 +797,10 @@ const SENTENCE_RESPELLINGS = {
     'mother': 'maddah', 'father': 'faddah', 'brother': 'bruddah'
 };
 
+// An apostrophe before a word may be its okina ('aina, ʻaina), so it is consumed for that key
+// rather than left to double up with the one in the respelling.
 const SENTENCE_SWEEP = new RegExp(
-    `(?<![\\p{L}\\p{N}])(?:${Object.keys(SENTENCE_RESPELLINGS)
+    `(?<![\\p{L}\\p{N}])(?:['‘’ʻ]aina|${Object.keys(SENTENCE_RESPELLINGS)
         .sort((a, b) => b.length - a.length)
         .map(escapeRegExp)
         .join('|')})(?![\\p{L}\\p{N}])`,
@@ -823,7 +825,7 @@ function sentencePhonetics(text) {
         .replace(/(?:\.{2,}|…)(?=\s+\p{Ll})/gu, ',')
         .replace(/\.{2,}|…/g, '.')
         .replace(SENTENCE_SWEEP, match => {
-            const value = SENTENCE_RESPELLINGS[match.toLowerCase()];
+            const value = SENTENCE_RESPELLINGS[match.toLowerCase().replace(/^['‘’ʻ]/, '')];
             return /^\p{Lu}/u.test(match) ? value.replace(/^ʻ?\p{L}/u, c => c.toUpperCase()) : value;
         })
         .replace(/\s+([,.!?])/g, '$1')
