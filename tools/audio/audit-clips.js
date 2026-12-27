@@ -174,7 +174,7 @@ const rank = (a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) ||
     b.demand.impressions - a.demand.impressions || (b.margin || 0) - (a.margin || 0);
 
 function toMarkdown(suspects, escaped, total, hasDemand) {
-    const cell = text => String(text).replace(/\|/g, '\\|');
+    const cell = text => String(text).replace(/[\\|]/g, '\\$&');
     const lines = [`# Clips to listen to`, '', `${suspects.length} of ${total} clips flagged. ${hasDemand
         ? `Ordered by Google Search impressions of the word's own page over ${DEMAND_DAYS} days, a stand-in for plays.`
         : 'No demand data was available, so they are ordered by score only.'}`];
