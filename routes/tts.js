@@ -5,6 +5,7 @@ const { loadPronunciationGuides } = require('../services/pronunciation');
 const { ELEVENLABS_BASE_URL } = require('../services/ai-upstreams');
 const {
     applyPronunciationCorrections,
+    isSpokenSentence,
     ELEVENLABS_SYNTHESIS,
     KIMO_VOICE_ID,
     APPROVED_VOICE_IDS
@@ -78,37 +79,47 @@ module.exports = function(translationLimiter, supabaseAdmin) {
                 // the two namespaces finally agree.
                 //
                 // Trade-off to know about: because the key no longer contains the phonetics,
-                // editing the pronunciation map does NOT invalidate cached audio -- old clips
-                // keep serving the old pronunciation until they are regenerated. Bump a version
-                // into the key, or clear the affected rows, when the map changes materially.
+                // editing the pronunciation map does NOT invalidate cached WORD audio -- old
+                // clips keep serving until they are regenerated (npm run audio:sync-map).
+                // Sentences heal themselves: the row records the text that was synthesized, so
+                // a clip made from different text is re-recorded the next time it is played.
                 const normalizedText = rawText.trim().toLowerCase();
                 const textHash = crypto.createHash('md5').update(normalizedText).digest('hex');
                 const BUCKET_NAME = 'audio-assets';
+                const sentence = isSpokenSentence(rawText);
+                let staleFilename = null;
+
+                const sendStoredClip = async (audioFilename, cacheStatus) => {
+                    const { data: audioData, error: downloadError } = await supabaseAdmin.storage
+                        .from(BUCKET_NAME)
+                        .download(audioFilename);
+                    if (downloadError || !audioData) return false;
+                    const stored = Buffer.from(await audioData.arrayBuffer());
+                    res.set({
+                        'Content-Type': 'audio/mpeg',
+                        'Content-Length': stored.length,
+                        'X-Cache': cacheStatus
+                    });
+                    res.send(stored);
+                    return true;
+                };
 
                 if (supabaseAdmin) {
                     try {
                         const { data: cached } = await supabaseAdmin
                             .from('translation_cache')
-                            .select('audio_filename')
+                            .select('audio_filename, translated_text')
                             .eq('md5_hash', textHash)
                             .eq('voice_id', voiceId)
                             .eq('direction', TTS_DIRECTION)
                             .maybeSingle();
 
                         if (cached && cached.audio_filename) {
-                            console.log(`📡 Serving cached TTS for: ${textHash}`);
-                            const { data: audioData, error: downloadError } = await supabaseAdmin.storage
-                                .from(BUCKET_NAME)
-                                .download(cached.audio_filename);
-
-                            if (!downloadError && audioData) {
-                                const audioBuffer = await audioData.arrayBuffer();
-                                res.set({
-                                    'Content-Type': 'audio/mpeg',
-                                    'Content-Length': audioBuffer.byteLength,
-                                    'X-Cache': 'HIT'
-                                });
-                                return res.send(Buffer.from(audioBuffer));
+                            if (sentence && cached.translated_text !== spokenText) {
+                                staleFilename = cached.audio_filename;
+                            } else {
+                                console.log(`📡 Serving cached TTS for: ${textHash}`);
+                                if (await sendStoredClip(cached.audio_filename, 'HIT')) return;
                             }
                         }
                     } catch (cacheError) {
@@ -132,7 +143,14 @@ module.exports = function(translationLimiter, supabaseAdmin) {
                         model_id: ELEVENLABS_SYNTHESIS.model_id,
                         voice_settings: ELEVENLABS_SYNTHESIS.voice_settings
                     })
+                }).catch(networkError => {
+                    if (!staleFilename) throw networkError;
+                    return null;
                 });
+
+                // An outdated clip beats an error: out of quota or offline, keep serving it.
+                if (!response?.ok && staleFilename && await sendStoredClip(staleFilename, 'STALE')) return;
+                if (!response) throw new Error('ElevenLabs unreachable and stored clip unavailable');
 
                 if (!response.ok) {
                     const errorDetails = await response.text();

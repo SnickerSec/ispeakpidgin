@@ -82,6 +82,18 @@ const cases = [
     ['da kine', 'dah kyne'], ['pau', 'pow'], ['mauka', 'mow-kah'],
     ['keiki', 'kay-kee'], ['ono', 'oh-noh'],
     ["bust 'em up", 'bust em up'],
+
+    // --- Sentences keep natural spelling --------------------------------------------
+    // Respelling every word made the Talk Story voices halting: 173 audible gaps vs 116.
+    ["Chee-hoo! Howzit brah, I stay Keanu! What's da scoops?", "Chee-hoo! Howzit brah, I stay Keanu! What's da scoops?"],
+    ['We go holoholo mauka side after pau hana, yeah?', 'We go holoholo mauka side after pow hana, yeah?'],
+    ['Shoots den, bumbye we go da beach.', 'Shoots den, bumbye we go da beach.'],
+    ['Cousin Kaipo get da kine poke.', 'Cousin Kai-po get da kyne poke.'],
+    ['The keiki went with their father.', 'Da keiki went wit dea faddah.'],
+    ['Pau already, we going home now.', 'Pow already, we going home now.'],
+    ...['aina', "'aina", '‘aina', 'ʻaina', 'ʻāina'].map(w => [`We gotta malama da ${w} today.`, 'We gotta malama da ʻāina today.']),
+    // Not speech: emoji and markdown go, digits stay, mid-sentence ellipses become a comma.
+    ['*Ho brah* 🤙🏽 take H-1 for 20 minutes... den exit.', 'Ho brah take H-1 for 20 minutes, den exit.'],
 ];
 
 let failed = 0;
@@ -95,7 +107,7 @@ for (const [input, expected] of cases) {
 
 // The transform runs once at the TTS boundary, but a caller that double-applies must not
 // compound damage -- that is what the old `brah` rule did.
-const idempotent = ['shoots brah', 'eh brah', 'da kine', "'āina"];
+const idempotent = ['We go eat kaukau after pau hana wit da ʻohana.', 'shoots brah', 'eh brah', 'da kine', "'āina"];
 console.log('\n  idempotency (f(f(x)) === f(x)):');
 for (const t of idempotent) {
     const once = f(t), twice = f(once);

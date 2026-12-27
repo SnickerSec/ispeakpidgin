@@ -163,7 +163,7 @@ module.exports = function(supabase, dictionaryCache, limiter, gamificationServic
             body('message').trim().notEmpty().isLength({ max: 1000 }),
             body('history').optional().isArray(),
             body('character').optional().isIn(['kimo', 'aunty_pua', 'hoku', 'keanu', 'kaipo']),
-            body('scenario').optional().isIn(['general', 'drive-in', 'surf-lineup', 'pau-hana', 'airport-greeting', 'holoholo-cruise', 'kanakapila-jam', 'farmers-market'])
+            body('scenario').optional().isIn(['general', 'drive-in', 'surf-lineup', 'pau-hana', 'airport-greeting', 'holoholo-cruise', 'kanakapila-jam', 'farmers-market', 'poke-counter'])
         ],
         async (req, res) => {
             const errors = validationResult(req);
@@ -192,6 +192,7 @@ GUIDELINES:
 6. If they speak English, respond in Pidgin but keep it simple enough for them to follow.
 7. Use the provided vocabulary context to ensure accuracy.
 8. Keep your response concise (typically 1 to 3 conversational sentences) so it sounds natural and flows smoothly when spoken aloud via text-to-speech.
+9. Write "pidgin" the way a person talks: complete, flowing sentences with ordinary punctuation. No emojis, asterisks, stage directions, ellipses ("..."), stretched words ("Hoooo"), or words broken up with hyphens. Do not put a comma before every "brah" or "yeah"; use one only where a speaker would really pause.
 
 RESPONSE FORMAT:
 Respond in JSON format:

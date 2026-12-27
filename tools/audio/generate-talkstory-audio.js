@@ -15,7 +15,7 @@ const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
 const { ELEVENLABS_BASE_URL } = require('../../services/ai-upstreams');
 const { loadPronunciationGuides } = require('../../services/pronunciation');
-const { applyPronunciationCorrections, ELEVENLABS_SYNTHESIS } = require('../../src/components/speech/elevenlabs-speech.js');
+const { applyPronunciationCorrections, isSpokenSentence, ELEVENLABS_SYNTHESIS } = require('../../src/components/speech/elevenlabs-speech.js');
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -103,19 +103,21 @@ const COMMON_PHRASES = [
 async function generateClip(text, voiceId) {
     const normalizedText = text.trim().toLowerCase();
     const hash = crypto.createHash('md5').update(normalizedText).digest('hex');
-    const filename = `${hash}.mp3`;
+    // Named per voice, as routes/tts.js does: the same line is recorded by several personas.
+    const filename = `cached_${voiceId}_${hash}.mp3`;
     const spokenText = applyPronunciationCorrections(text);
 
     // 1. Check if already in translation_cache
     const { data: cached } = await supabase
         .from('translation_cache')
-        .select('audio_filename')
+        .select('audio_filename, translated_text')
         .eq('md5_hash', hash)
         .eq('voice_id', voiceId)
         .eq('direction', DIRECTION)
         .maybeSingle();
 
-    if (cached && cached.audio_filename) {
+    const stale = isSpokenSentence(text) && cached?.translated_text !== spokenText;
+    if (cached && cached.audio_filename && !stale) {
         return { status: 'cached', filename: cached.audio_filename, hash };
     }
 
