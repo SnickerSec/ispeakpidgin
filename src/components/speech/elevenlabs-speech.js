@@ -766,6 +766,71 @@ function setPronunciationGuides(entries) {
 
 function getPronunciationGuideCount() { return pronunciationGuides.size; }
 
+// ---------------------------------------------------------------------------------------------
+// Sentences.
+//
+// The map and vowel rules below were tuned on isolated words, where ElevenLabs has no context
+// and needs a respelling. In running speech the respellings are what make a voice sound halting:
+// "hoh-low-hoh-low mow-kah side aftah pow hah-nah" is read as a string of unknown fragments.
+// Measured 2026-12-27 on 7 Talk Story lines x 3 seeds, all five voices: natural spelling cut
+// audible gaps from 173 to 116 and silence from 33.2s to 20.6s. Removing only the hyphens did
+// nothing (170 gaps), so the respelling itself is the cause, not its punctuation.
+//
+// With a sentence around them the voices already say most Pidgin and Hawaiian words correctly,
+// so only words that were misread in context are respelled here. Keep this list short, and add
+// to it only after hearing a word go wrong in a sentence. Still misread, with no respelling
+// found that helps: kaukau ("kah-kah") and haupia ("haw-pya").
+const SENTENCE_MIN_WORDS = 5;
+
+const SENTENCE_RESPELLINGS = {
+    'kine': 'kyne',
+    'pau': 'pow',            // was "paw"
+    'hana hou': 'hana hoh',  // was "hana how"
+    'kokua': 'koku-ah',      // was "koh-kwah"
+    'heiau': 'hay-ow',       // was "hee-ow"
+    'kolohe': 'kolohay',
+    'aina': 'ʻāina',         // unmarked, it is read "ay-nah"
+    'kaipo': 'Kai-po',       // was "KAY-poh"
+    // Th-fronting, in ordinary Pidgin spelling.
+    'the': 'da', 'that': 'dat', 'this': 'dis', 'them': 'dem', 'then': 'den',
+    'there': 'dere', 'their': 'dea', 'they': 'dey', 'with': 'wit',
+    'mother': 'maddah', 'father': 'faddah', 'brother': 'bruddah'
+};
+
+const SENTENCE_SWEEP = new RegExp(
+    `(?<![\\p{L}\\p{N}])(?:${Object.keys(SENTENCE_RESPELLINGS)
+        .sort((a, b) => b.length - a.length)
+        .map(escapeRegExp)
+        .join('|')})(?![\\p{L}\\p{N}])`,
+    'giu'
+);
+
+/** True when `text` is spoken as running speech rather than as a word or short phrase. */
+function isSpokenSentence(text) {
+    const key = normalizeSpokenKey(text);
+    if (pronunciationGuides.has(key) || PIDGIN_PRONUNCIATION_MAP[key] !== undefined) return false;
+    return key.split(' ').filter(w => /[\p{L}\p{N}]/u.test(w)).length >= SENTENCE_MIN_WORDS;
+}
+
+/** Case and punctuation are kept: the voices take phrasing and emphasis from them. */
+function sentencePhonetics(text) {
+    return String(text)
+        // Emoji, their joiners, and markdown emphasis are not speech. Extended_Pictographic
+        // rather than Emoji, because Unicode classes digits as Emoji.
+        .replace(/\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator}|[\u200D\uFE0F]/gu, '')
+        .replace(/[*_~`]/g, '')
+        // An ellipsis is read as a long stop; mid-sentence a comma is the pause people mean.
+        .replace(/(?:\.{2,}|…)(?=\s+\p{Ll})/gu, ',')
+        .replace(/\.{2,}|…/g, '.')
+        .replace(SENTENCE_SWEEP, match => {
+            const value = SENTENCE_RESPELLINGS[match.toLowerCase()];
+            return /^\p{Lu}/u.test(match) ? value.replace(/^ʻ?\p{L}/u, c => c.toUpperCase()) : value;
+        })
+        .replace(/\s+([,.!?])/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
 // Canonical phonetic transform: map substitution, th-fronting, vowel rules and the prosody
 // pauses. Exported so the SERVER applies it at the /api/text-to-speech boundary; every caller
 // therefore gets identical pronunciation instead of each re-implementing it. Do not fork this.
@@ -773,6 +838,8 @@ function applyPronunciationCorrections(text) {
     // An authored guide for the exact phrase beats every rule below it.
     const guide = pronunciationGuides.get(normalizeSpokenKey(text));
     if (guide) return guide;
+
+    if (isSpokenSentence(text)) return sentencePhonetics(text);
 
         // Map of Pidgin words to phonetic spelling for better TTS pronunciation
         // Optimized specifically for ElevenLabs voices
@@ -1457,6 +1524,7 @@ if (typeof module !== 'undefined' && module.exports) {
     module.exports.PIDGIN_PRONUNCIATION_MAP = PIDGIN_PRONUNCIATION_MAP;
     module.exports.PIDGIN_TH_WORDS = PIDGIN_TH_WORDS;
     module.exports.applyPronunciationCorrections = applyPronunciationCorrections;
+    module.exports.isSpokenSentence = isSpokenSentence;
     module.exports.ELEVENLABS_SYNTHESIS = ELEVENLABS_SYNTHESIS;
     module.exports.KIMO_VOICE_ID = KIMO_VOICE_ID;
     module.exports.APPROVED_VOICE_IDS = APPROVED_VOICE_IDS;

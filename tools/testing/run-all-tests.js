@@ -72,6 +72,12 @@ const testSuites = [
         requiredEnv: false
     },
     {
+        // Sentence clips recorded from outdated text are re-recorded, and still play if that fails.
+        name: 'TTS Sentence Cache',
+        script: 'test-tts-sentence-cache.js',
+        requiredEnv: false
+    },
+    {
         // keyproxy: vendor URLs come from services/ai-upstreams.js, or the proxy tokens 401.
         name: 'AI Vendor URLs via keyproxy',
         script: 'test-vendor-urls.js',
