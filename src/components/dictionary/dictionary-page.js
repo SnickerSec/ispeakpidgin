@@ -637,7 +637,9 @@ function showWordDetails(wordKey) {
 
     const isFav = window.favoritesManager.isFavorite(wordKey);
 
-    // Normalize entry format for display
+    // Markup only: these are HTML-escaped. Anything that is not markup (speech, URLs) takes the
+    // raw values below, or it gets "&#039;ono" for 'ono.
+    const spokenExample = entry.audioExample || entry.examples?.[0] || entry.example || '';
     const displayEntry = {
         pidgin: escapeHtml(entry.pidgin),
         english: escapeHtml(Array.isArray(entry.english) ? entry.english.join(', ') : entry.english),
@@ -646,7 +648,7 @@ function showWordDetails(wordKey) {
         usage: escapeHtml(entry.usage || ''),
         origin: escapeHtml(entry.origin || ''),
         category: escapeHtml(entry.category || ''),
-        audioExample: escapeHtml(entry.audioExample || entry.examples?.[0] || entry.example || '')
+        audioExample: escapeHtml(spokenExample)
     };
 
     const escapedWordKey = escapeHtml(wordKey);
@@ -817,9 +819,9 @@ function showWordDetails(wordKey) {
         }
     });
 
-    // Audio actions
-    speakWordBtn.addEventListener('click', () => speakText(displayEntry.pidgin));
-    speakExampleBtn.addEventListener('click', () => speakText(displayEntry.audioExample));
+    // Audio actions. Each button is only there when the entry has a pronunciation or an example.
+    speakWordBtn?.addEventListener('click', () => speakText(entry.pidgin));
+    speakExampleBtn?.addEventListener('click', () => speakText(spokenExample));
 
     // Practice action
     practiceBtn.addEventListener('click', () => {
@@ -829,7 +831,7 @@ function showWordDetails(wordKey) {
 
     // Translate action
     translateBtn.addEventListener('click', () => {
-        window.location.href = `index.html#translator?word=${encodeURIComponent(displayEntry.pidgin)}`;
+        window.location.href = `index.html#translator?word=${encodeURIComponent(entry.pidgin)}`;
     });
 }
 
