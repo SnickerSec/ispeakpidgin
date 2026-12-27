@@ -72,6 +72,12 @@ const testSuites = [
         requiredEnv: false
     },
     {
+        // The pop-up shows escaped text but must speak the raw text ("'ono", not "&#039;ono").
+        name: 'Dictionary Pop-up Speech',
+        script: 'test-dictionary-modal.js',
+        requiredEnv: false
+    },
+    {
         // Tells "ky-nee" from "kine" in what the recogniser heard, and keeps the audit read-only.
         name: 'Clip Audit Scoring',
         script: 'test-clip-audit.js',
