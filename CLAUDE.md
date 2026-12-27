@@ -106,6 +106,13 @@ The project includes specialized tools for maintaining the Supabase dictionary:
 - **`npm run data:add-missing`**: Reads from `/tmp/missing-terms.json` and inserts new, non-duplicate entries into the `dictionary_entries` table. Automatically handles UUID generation and array formatting for English meanings.
 - **`npm run data:improve`**: Reads from `/tmp/enhanced_final_recommendations.json` and applies targeted updates (pronunciation, category) to existing dictionary entries by ID.
 - **`node tools/data/generate-embeddings.js`**: Embeds new or changed dictionary entries into `dictionary_embeddings` (pgvector, migration 016) for semantic search ("grandma" → tūtū). Run it after bulk edits or migrations; entries added through the admin panel are embedded automatically. `--dry-run` reports what would change.
+- **`npm run audio:audit-clips`** (under `railway run`, setup at the top of `tools/audio/audit-clips.js`):
+  listens to the stored word and short-phrase clips with a local phoneme model and writes a list of
+  suspect ones, most-searched first. Read-only. The voice reads one respelling differently from take
+  to take and the first take is stored for good, so a correct map can still serve "da kine" as
+  "ky-nee"; only the recording shows it. The list has false alarms: listen before replacing a clip.
+  `eleven_flash_v2_5` takes no phoneme input (tags and dictionary phoneme rules cover other models
+  only, per ElevenLabs' docs 2026-12), so respelling and picking a good take are the only controls.
 - **Migrations that delete or rename entries** (merges): run
   `npm run test:word-links -- --migration supabase/migrations/NNN_x.sql` *before* applying. It
   models the migration against live data and fails on hand-written `/word/` links it would break

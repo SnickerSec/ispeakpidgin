@@ -72,6 +72,12 @@ const testSuites = [
         requiredEnv: false
     },
     {
+        // Tells "ky-nee" from "kine" in what the recogniser heard, and keeps the audit read-only.
+        name: 'Clip Audit Scoring',
+        script: 'test-clip-audit.js',
+        requiredEnv: false
+    },
+    {
         // Sentence clips recorded from outdated text are re-recorded, and still play if that fails.
         name: 'TTS Sentence Cache',
         script: 'test-tts-sentence-cache.js',
