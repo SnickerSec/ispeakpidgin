@@ -289,7 +289,16 @@ const EXPERIMENTS = [
     // really say it" (new FAQ), plus a Hear / Translator (?q= prefill) / Wordle strip. Seasonal:
     // impressions collapse after Dec 25, so read CTR and position, not impr/d, and expect the
     // 28-day "before" (pre-12-22) to be the ramp-up. Move `live` if the merge is later.
-    { name: 'mele kalikimaka how-to-say title + funnel strip', live: '2026-12-22', page: '/what-does-mele-kalikimaka-mean.html', queries: ['mele kalikimaka meaning', 'how to say merry christmas in hawaiian', 'merry christmas and happy new year in hawaiian', 'christmas in hawaiian', 'does mele kalikimaka actually mean merry christmas'] }
+    { name: 'mele kalikimaka how-to-say title + funnel strip', live: '2026-12-22', page: '/what-does-mele-kalikimaka-mean.html', queries: ['mele kalikimaka meaning', 'how to say merry christmas in hawaiian', 'merry christmas and happy new year in hawaiian', 'christmas in hawaiian', 'does mele kalikimaka actually mean merry christmas'] },
+    // kokua: 28d readout 12-28: 29,806 impr, 0.07% CTR. The page went from ~200 to 1,000-3,800
+    // impr/d on 12-05, worldwide, cause unknown. Queries 11-28 → 12-25: "kōkua kōkua" 4,937 impr
+    // 0.08% @6.8; "kōkua, kōkua" 3,101 impr 0.03% @5.5; "help help in hawaiian" 1,123 impr 0% @7.9;
+    // "kokua meaning" 1,485 impr 0% @8.0. 53% of query impressions were the doubled phrase, which
+    // the page never explained. Retitled "What Does Kōkua Kōkua Mean? "Help! Help!" in Hawaiian"
+    // (question form kept: kefe and shaka slipped after losing it), two new FAQs and a Hear /
+    // Translator (?q= prefill) / Wordle strip. Demand is spiky, so read per-query CTR and position,
+    // not impr/d, and watch "kokua meaning" for lost ground. Move `live` if the merge is later.
+    { name: 'kokua doubled-phrase title + funnel strip', live: '2026-12-29', page: '/what-does-kokua-mean.html', queries: ['kōkua kōkua', 'kōkua, kōkua', 'kōkua', 'kokua meaning', 'kokua kokua', 'help help in hawaiian', 'how to say help help in hawaiian', 'what does kokua mean'] }
 ];
 
 const isoDay = d => d.toISOString().slice(0, 10);
