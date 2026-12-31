@@ -100,7 +100,7 @@
     "qs": "^6.16.1",
     "http-proxy-agent": "^7.0.2",
     "google-gax": {
-      "rimraf": "^6.1.4"
+      "rimraf": "^6.1.7"
     }
   }
 }
